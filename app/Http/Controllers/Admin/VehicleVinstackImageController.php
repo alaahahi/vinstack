@@ -143,7 +143,7 @@ class VehicleVinstackImageController extends Controller
             'gallery_token_missing' => 'توكن المعرض غير مضبوط — راجع الإعدادات.',
             'gallery_token_expired' => 'توكن API المعرض منتهي — حدّثه من الإعدادات.',
             'zip_no_images' => 'لم يُعثر على صور صالحة داخل ملف ZIP (jpg, png, webp, gif).',
-            'zip_too_many_images' => 'عدد الصور داخل ZIP يتجاوز الحد المسموح (100 صورة).',
+            'zip_too_many_images' => 'عدد الصور داخل ZIP يتجاوز الحد المسموح (200 صورة).',
             'zip_extension_missing' => 'امتداد ZIP غير متوفر على الخادم.',
             'invalid_zip' => 'ملف ZIP تالف أو غير صالح.',
             'zip_extract_failed' => 'تعذّر استخراج الصور من ملف ZIP.',

@@ -16,7 +16,7 @@ class VehicleVinstackZipUploadService
 {
     public const MAX_ZIP_KILOBYTES = 153600;
 
-    public const MAX_IMAGES_PER_ZIP = 100;
+    public const MAX_IMAGES_PER_ZIP = 200;
 
     /** @var list<string> */
     public const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'];
