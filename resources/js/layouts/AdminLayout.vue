@@ -7,20 +7,48 @@
             @click="sidebarOpen = false"
         />
 
-        <aside class="admin-sidebar" :aria-label="t('navigation.adminSidebar')">
-            <div class="admin-sidebar__brand">
+        <header class="admin-topbar">
+            <div class="admin-topbar__brand">
                 <div class="brand-logo-frame">
-                    <img
-                        :src="themeLogo"
-                        alt="KAML KAMAL"
-                        class="brand-logo"
-                    />
+                    <img :src="themeLogo" alt="KAML KAMAL" class="brand-logo" />
                 </div>
-                <div class="admin-sidebar__titles">
-                    <span class="admin-sidebar__name">KAML KAMAL</span>
-                    <span class="admin-sidebar__role">{{ t('admin.panel') }}</span>
-                </div>
+                <strong>KAML KAMAL</strong>
             </div>
+
+            <Button
+                icon="pi pi-bars"
+                severity="secondary"
+                text
+                rounded
+                class="admin-topbar__menu"
+                :aria-label="t('admin.openMenu')"
+                @click="sidebarOpen = true"
+            />
+
+            <div class="admin-topbar__actions">
+                <span class="admin-topbar__support"><i class="pi pi-eye" /> {{ t('admin.panel') }}</span>
+                <AdminNotificationsBell />
+                <slot name="topbar-actions" />
+                <ThemeToggle />
+                <Button
+                    icon="pi pi-user"
+                    :label="auth.user?.name || t('navigation.account')"
+                    severity="secondary"
+                    text
+                    class="admin-topbar__profile"
+                    aria-haspopup="true"
+                    :aria-expanded="profileMenuOpen"
+                    @click="toggleProfileMenu"
+                />
+                <Menu ref="profileMenu" :model="profileMenuItems" popup />
+            </div>
+        </header>
+
+        <aside class="admin-sidebar" :aria-label="t('navigation.adminSidebar')">
+            <RouterLink :to="{ name: 'admin.vehicles' }" class="admin-sidebar__cta">
+                <i class="pi pi-plus" />
+                <span>{{ t('navigation.vehicles') }}</span>
+            </RouterLink>
 
             <nav class="admin-nav">
                 <div v-for="group in navGroups" :key="group.label" class="admin-nav__group">
@@ -37,7 +65,6 @@
                     </RouterLink>
                     <div v-if="group.key === 'system'" class="admin-nav__theme">
                         <LocaleSwitcher />
-                        <ThemeToggle />
                     </div>
                 </div>
             </nav>
@@ -59,39 +86,13 @@
         </aside>
 
         <div class="admin-main">
-            <header class="admin-topbar">
-                <Button
-                    icon="pi pi-bars"
-                    severity="secondary"
-                    text
-                    rounded
-                    class="admin-topbar__menu"
-                    :aria-label="t('admin.openMenu')"
-                    @click="sidebarOpen = true"
-                />
-
+            <section class="admin-hero">
                 <div class="admin-topbar__title-wrap">
-                    <p class="admin-topbar__eyebrow">KAML KAMAL · ADMIN</p>
+                    <p class="admin-topbar__eyebrow">{{ t('admin.panel') }}</p>
                     <h1 class="admin-topbar__title">{{ pageTitle }}</h1>
                     <p v-if="pageSubtitle" class="admin-topbar__subtitle">{{ pageSubtitle }}</p>
                 </div>
-
-                <div class="admin-topbar__actions">
-                    <AdminNotificationsBell />
-                    <slot name="topbar-actions" />
-                    <Button
-                        icon="pi pi-user"
-                        :label="auth.user?.name || t('navigation.account')"
-                        severity="secondary"
-                        text
-                        class="admin-topbar__profile"
-                        aria-haspopup="true"
-                        :aria-expanded="profileMenuOpen"
-                        @click="toggleProfileMenu"
-                    />
-                    <Menu ref="profileMenu" :model="profileMenuItems" popup />
-                </div>
-            </header>
+            </section>
 
             <main class="admin-content">
                 <RouterView />
@@ -209,6 +210,7 @@ watch(
 .admin-layout {
     display: grid;
     grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-rows: 5rem minmax(0, 1fr);
     min-height: 100dvh;
     min-height: 100vh;
     background: var(--admin-content-bg);
@@ -226,12 +228,36 @@ watch(
     flex-direction: column;
     border-inline-end: 1px solid var(--admin-sidebar-border);
     position: sticky;
-    top: 0;
-    height: 100vh;
+    top: 5rem;
+    height: calc(100vh - 5rem);
+    grid-column: 1;
+    grid-row: 2;
     overflow-y: auto;
     z-index: 30;
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 18%) transparent;
+}
+
+.admin-sidebar__cta {
+    min-height: 3.1rem;
+    margin: 1.1rem 1rem 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border-radius: 999px;
+    background: var(--verpex-cyan);
+    color: #061615;
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgb(18 181 214 / 18%);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.admin-sidebar__cta:hover {
+    background: #45cae4;
+    transform: translateY(-1px);
 }
 
 .admin-sidebar__brand {
@@ -420,21 +446,50 @@ watch(
     flex-direction: column;
     min-width: 0;
     min-height: 100vh;
+    grid-column: 2;
+    grid-row: 2;
 }
 
 .admin-topbar {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 50;
+    grid-column: 1 / -1;
+    grid-row: 1;
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    min-height: 5.5rem;
-    padding: 0.85rem 2rem;
+    min-height: 5rem;
+    padding: 0.75rem 2rem;
     background: var(--verpex-ink);
     border-bottom: 1px solid rgb(255 255 255 / 7%);
     box-shadow: none;
     backdrop-filter: blur(18px);
+}
+
+.admin-topbar__brand {
+    width: calc(17rem - 2rem);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #fff;
+}
+
+.admin-topbar__brand .brand-logo-frame { width: 4rem; }
+.admin-topbar__brand .brand-logo { width: 100%; }
+.admin-topbar__brand strong { font-size: 0.88rem; letter-spacing: 0.02em; }
+
+.admin-topbar__support {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    background: #0b7187;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 650;
 }
 
 .admin-topbar__actions :deep(.p-button),
@@ -450,6 +505,13 @@ watch(
 
 .admin-topbar__menu {
     display: none;
+}
+
+.admin-hero {
+    min-height: 10.5rem;
+    padding: 2rem 2rem 3.5rem;
+    background: linear-gradient(135deg, #28528f 0%, #244a82 100%);
+    color: #fff;
 }
 
 .admin-topbar__title-wrap {
@@ -494,10 +556,13 @@ watch(
     flex: 1;
     width: 100%;
     max-width: 1680px;
-    margin: 0 auto;
-    padding: 1.5rem 2rem 2rem;
-    background: linear-gradient(180deg, var(--verpex-blue) 0, var(--verpex-blue) 8.5rem, transparent 8.5rem);
+    margin: -2.5rem auto 0;
+    padding: 0 2rem 2rem;
+    position: relative;
+    z-index: 2;
 }
+
+.admin-content > :deep(*) { min-width: 0; }
 
 @media (min-width: 768px) {
     .admin-topbar__profile :deep(.p-button-label) {
@@ -508,6 +573,7 @@ watch(
 @media (max-width: 900px) {
     .admin-layout {
         grid-template-columns: 1fr;
+        grid-template-rows: 4.75rem 1fr;
     }
 
     .admin-overlay {
@@ -520,11 +586,12 @@ watch(
 
     .admin-sidebar {
         position: fixed;
-        top: 0;
+        top: 4.75rem;
         bottom: 0;
         right: 0;
         left: auto;
         width: min(280px, 88vw);
+        height: calc(100vh - 4.75rem);
         transform: translateX(100%);
         transition: transform 0.22s ease;
         box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
@@ -540,8 +607,18 @@ watch(
         display: inline-flex;
     }
 
+    .admin-topbar__brand { width: auto; flex: 1; }
+    .admin-topbar__brand strong { display: none; }
+    .admin-topbar__support { display: none; }
+
+    .admin-main {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
     .admin-content {
-        padding: 1.25rem 1rem 1.5rem;
+        margin-top: -1.5rem;
+        padding: 0 1rem 1.5rem;
     }
 
     .admin-topbar {
@@ -575,8 +652,10 @@ watch(
     }
 
     .admin-content {
-        padding: 1rem 0.75rem 1.25rem;
+        padding: 0 0.75rem 1.25rem;
     }
+
+    .admin-hero { min-height: 8.75rem; padding: 1.35rem 1rem 2.5rem; }
 
     .admin-nav__link {
         min-height: 44px;

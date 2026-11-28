@@ -40,6 +40,11 @@ const resolvedCountLabel = computed(() => props.countLabel || t('vehicles.countL
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+    background: var(--admin-surface);
+    box-shadow: var(--admin-shadow);
 }
 
 .admin-page-header__lead {
@@ -59,9 +64,9 @@ const resolvedCountLabel = computed(() => props.countLabel || t('vehicles.countL
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.4;
-    color: var(--admin-accent, #15803d);
-    background: var(--admin-sidebar-active, rgba(22, 163, 74, 0.12));
-    border: 1px solid var(--admin-border, rgba(22, 163, 74, 0.2));
+    color: #087d96;
+    background: rgb(18 181 214 / 10%);
+    border: 1px solid rgb(18 181 214 / 24%);
 }
 
 .admin-page-header__subtitle {
@@ -86,9 +91,9 @@ const resolvedCountLabel = computed(() => props.countLabel || t('vehicles.countL
     align-items: center;
     gap: 0.5rem;
     padding: 0.55rem 0.85rem;
-    background: var(--admin-surface);
+    background: var(--vs-surface-elevated);
     border: 1px solid var(--admin-border);
-    border-radius: var(--admin-radius-sm);
+    border-radius: 14px;
 }
 
 .admin-page-header__filters :deep(.p-iconfield) {

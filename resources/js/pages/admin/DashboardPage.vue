@@ -724,7 +724,8 @@ onMounted(() => {
 .dash-lp-card {
     background: var(--admin-surface);
     border: 1px solid var(--admin-border);
-    border-radius: 16px;
+    border-radius: 18px;
+    box-shadow: var(--admin-shadow);
     padding: 1rem 1.15rem 1.1rem;
     box-shadow: var(--admin-shadow);
 }
@@ -793,7 +794,7 @@ onMounted(() => {
 .dash-bar__fill {
     width: 100%;
     border-radius: inherit;
-    background: #22c55e;
+    background: var(--verpex-cyan);
 }
 
 .dash-bar__value {
