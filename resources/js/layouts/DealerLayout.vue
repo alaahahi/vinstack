@@ -1,6 +1,6 @@
 <template>
     <div class="dealer-shell">
-        <aside class="dealer-sidebar">
+        <header class="dealer-topbar">
             <div class="header-top">
                 <div class="brand">
                     <div class="brand-logo-frame">
@@ -77,6 +77,14 @@
                 </div>
             </div>
 
+        </header>
+
+        <aside class="dealer-sidebar">
+            <RouterLink :to="{ name: 'dealer.vehicles' }" class="dealer-sidebar__cta">
+                <i class="pi pi-car" />
+                <span>{{ t('navigation.vehicles') }}</span>
+            </RouterLink>
+
             <nav class="nav" :aria-label="t('navigation.dealerNav')">
                 <RouterLink
                     v-for="item in navItems"
@@ -100,7 +108,7 @@
         <main class="content">
             <header class="content-header">
                 <div>
-                    <p class="content-header__eyebrow">KAML KAMAL</p>
+                    <p class="content-header__eyebrow">{{ t('dealerDashboard.welcome') }}</p>
                     <h1 v-if="pageTitle" class="page-title">{{ pageTitle }}</h1>
                 </div>
                 <div class="content-header__account">
@@ -669,6 +677,112 @@ onUnmounted(() => {
         top: 4.75rem;
         inset-inline: 1rem;
         width: auto;
+    }
+}
+
+/* Verpex-style customer panel structure */
+.dealer-shell {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-rows: 5rem minmax(0, 1fr);
+}
+
+.dealer-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    min-height: 5rem;
+    padding: 0.75rem 2rem;
+    background: var(--verpex-ink);
+    border-bottom: 1px solid rgb(255 255 255 / 7%);
+}
+
+.dealer-topbar .header-top { width: 100%; }
+.dealer-topbar .brand-logo-frame { width: 4rem; }
+.dealer-topbar .brand-sub { max-width: 20rem; }
+
+.dealer-sidebar {
+    grid-column: 1;
+    grid-row: 2;
+    top: 5rem;
+    height: calc(100vh - 5rem);
+    padding-top: 0;
+}
+
+.dealer-sidebar__cta {
+    min-height: 3.1rem;
+    margin: 1.1rem 1rem 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border-radius: 999px;
+    background: var(--verpex-cyan);
+    color: #061615;
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgb(18 181 214 / 18%);
+}
+
+.dealer-sidebar .nav { padding: 0.75rem; }
+
+.content {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0;
+}
+
+.content-header {
+    max-width: none;
+    min-height: 10.5rem;
+    margin: 0;
+    padding: 2rem 2rem 3.5rem;
+    border-radius: 0;
+    background: linear-gradient(135deg, #28528f 0%, #244a82 100%);
+}
+
+.content-body {
+    position: relative;
+    z-index: 2;
+    max-width: 1440px;
+    width: calc(100% - 4rem);
+    margin: -2.5rem auto 0;
+}
+
+@media (max-width: 900px) {
+    .dealer-shell {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 4.75rem minmax(0, 1fr);
+    }
+
+    .dealer-topbar {
+        min-height: 4.75rem;
+        padding: 0.65rem 1rem;
+    }
+
+    .dealer-sidebar { display: none; }
+
+    .content {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: calc(100vh - 4.75rem);
+        padding: 0 0 6rem;
+    }
+
+    .content-header {
+        min-height: 8.75rem;
+        padding: 1.35rem 1rem 2.5rem;
+        border-radius: 0;
+    }
+
+    .content-body {
+        width: calc(100% - 1.5rem);
+        margin-top: -1.5rem;
     }
 }
 </style>

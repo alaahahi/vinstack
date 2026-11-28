@@ -145,6 +145,7 @@ onMounted(load);
     border: 1px solid var(--vs-border);
     border-radius: 16px;
     background: var(--vs-surface);
+    box-shadow: var(--admin-shadow);
 }
 
 .toolbar__heading,

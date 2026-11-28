@@ -464,9 +464,11 @@ onMounted(load);
 
 .profile-card {
 
-    border: 1px solid #ececef;
+    border: 1px solid var(--vs-border);
 
-    box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+    border-radius: 18px;
+
+    box-shadow: var(--admin-shadow);
 
 }
 

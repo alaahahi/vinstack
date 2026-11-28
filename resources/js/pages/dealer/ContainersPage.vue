@@ -334,8 +334,13 @@ onMounted(resetAndLoad);
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
     flex-wrap: wrap;
+    padding: 1rem 1rem 0.75rem;
+    border: 1px solid var(--vs-border);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--vs-surface);
 }
 
 .toolbar-actions {
@@ -353,9 +358,9 @@ onMounted(resetAndLoad);
     border-radius: 999px;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: #2563eb;
-    background: rgb(37 99 235 / 10%);
-    border: 1px solid rgb(37 99 235 / 20%);
+    color: var(--verpex-cyan-dark);
+    background: rgb(18 181 214 / 10%);
+    border: 1px solid rgb(18 181 214 / 24%);
 }
 
 .filters {
@@ -364,6 +369,12 @@ onMounted(resetAndLoad);
     gap: 0.65rem;
     margin-bottom: 1rem;
     align-items: center;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid var(--vs-border);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    background: var(--vs-surface);
+    box-shadow: var(--admin-shadow);
 }
 
 .filter-field {
@@ -382,5 +393,11 @@ onMounted(resetAndLoad);
     font-size: 0.85rem;
     color: var(--vs-text-muted);
     max-width: 36rem;
+}
+
+@media (max-width: 640px) {
+    .toolbar-actions { width: 100%; margin-inline-start: 0; }
+    .filters { align-items: stretch; }
+    .filters :deep(.p-button) { flex: 1 1 auto; justify-content: center; }
 }
 </style>

@@ -64,18 +64,18 @@ onMounted(async () => {
     gap: 1rem;
     min-height: 8.5rem;
     padding: 1.35rem 1.5rem;
-    background:
-        radial-gradient(circle at 85% 20%, rgb(18 181 214 / 24%), transparent 35%),
-        linear-gradient(135deg, #071817 0%, #123b3a 100%);
-    color: #fff;
+    background: var(--vs-surface);
+    color: var(--vs-text);
+    border: 2px solid var(--verpex-cyan);
     border-radius: 18px;
     overflow: hidden;
+    box-shadow: var(--admin-shadow);
 }
 
 .welcome-label {
     margin: 0 0 0.2rem;
     font-size: 0.78rem;
-    color: #a1a1aa;
+    color: var(--verpex-cyan-dark);
 }
 
 .welcome-title {
@@ -87,7 +87,7 @@ onMounted(async () => {
 .welcome-sub {
     margin: 0.35rem 0 0;
     font-size: 0.82rem;
-    color: #d4d4d8;
+    color: var(--vs-text-muted);
 }
 
 .welcome-icon {
@@ -96,9 +96,10 @@ onMounted(async () => {
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    border: 1px solid rgb(255 255 255 / 14%);
+    border: 1px solid rgb(18 181 214 / 24%);
     border-radius: 15px;
-    background: rgb(255 255 255 / 10%);
+    background: rgb(18 181 214 / 10%);
+    color: var(--verpex-cyan-dark);
     font-size: 1.35rem;
 }
 
@@ -122,6 +123,7 @@ onMounted(async () => {
     text-decoration: none;
     color: inherit;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: var(--admin-shadow);
 }
 
 .stat-card:hover {
