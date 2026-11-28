@@ -1,21 +1,38 @@
 <template>
-    <VueEasyLightbox
-        :visible="visible"
-        :imgs="lightboxImages"
-        :index="activeIndex"
-        :rtl="true"
-        :mask-closable="false"
-        :move-disabled="false"
-        :rotate-disabled="false"
-        :zoom-disabled="false"
-        :pinch-disabled="false"
-        :scroll-disabled="false"
-        teleport="body"
-        @hide="onHide"
-        @on-index-change="onLightboxIndexChange"
-    />
-
     <Teleport to="body">
+        <div
+            v-if="visible"
+            class="gallery-modal"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="label"
+            @click.self="onHide"
+            @wheel.prevent="onImageWheel"
+        >
+            <div class="gallery-image-stage" @dblclick="toggleZoom">
+                <div v-if="imageLoading" class="gallery-image-state">
+                    <i class="pi pi-spinner pi-spin" />
+                    <span>جاري تحميل الصورة…</span>
+                </div>
+                <div v-else-if="imageError" class="gallery-image-state gallery-image-state--error">
+                    <i class="pi pi-image" />
+                    <strong>تعذّر عرض الصورة</strong>
+                    <button type="button" @click="retryImage">إعادة المحاولة</button>
+                </div>
+                <img
+                    v-show="!imageError"
+                    :key="imageKey"
+                    :src="currentUrl"
+                    :alt="`${label} — ${activeStageLabel}`"
+                    class="gallery-preview-image"
+                    :style="imageTransform"
+                    draggable="false"
+                    @load="onImageLoaded"
+                    @error="onImageError"
+                />
+            </div>
+        </div>
+
         <button
             v-if="visible"
             type="button"
@@ -78,6 +95,15 @@
                 </div>
 
                 <div class="gallery-actions-bar" role="toolbar" aria-label="إجراءات الصور">
+                    <button type="button" class="gallery-action-btn gallery-action-btn--icon" aria-label="تصغير" @click="zoomOut">
+                        <i class="pi pi-search-minus" />
+                    </button>
+                    <button type="button" class="gallery-action-btn gallery-action-btn--icon" aria-label="تكبير" @click="zoomIn">
+                        <i class="pi pi-search-plus" />
+                    </button>
+                    <button type="button" class="gallery-action-btn gallery-action-btn--icon" aria-label="تدوير" @click="rotateImage">
+                        <i class="pi pi-refresh" />
+                    </button>
                     <button
                         type="button"
                         class="gallery-action-btn"
@@ -105,7 +131,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useToast } from 'primevue/usetoast';
-import VueEasyLightbox from 'vue-easy-lightbox';
 import {
     downloadVehicleImage,
     shareAllVehicleImages,
@@ -147,6 +172,11 @@ const busyCurrent = ref(false);
 const busyShare = ref(false);
 const shareProgress = ref({ current: 0, total: 0 });
 const navLock = ref(false);
+const imageLoading = ref(true);
+const imageError = ref(false);
+const imageKey = ref(0);
+const zoom = ref(1);
+const rotation = ref(0);
 const preloadedUrls = new Set();
 
 const stages = computed(() => vehicleGalleryByStage(props.vehicle));
@@ -178,12 +208,37 @@ const activeStageLabel = computed(
     () => GALLERY_STAGES.find((t) => t.key === activeStage.value)?.label ?? activeStage.value,
 );
 
-const lightboxImages = computed(() =>
-    activeImages.value.map((url) => ({
-        src: url,
-        title: `${label.value} — ${activeStageLabel.value}`,
-    })),
-);
+const imageTransform = computed(() => ({
+    transform: `scale(${zoom.value}) rotate(${rotation.value}deg)`,
+}));
+
+function resetImageView() {
+    imageLoading.value = true;
+    imageError.value = false;
+    zoom.value = 1;
+    rotation.value = 0;
+}
+
+function onImageLoaded() {
+    imageLoading.value = false;
+    imageError.value = false;
+}
+
+function onImageError() {
+    imageLoading.value = false;
+    imageError.value = true;
+}
+
+function retryImage() {
+    resetImageView();
+    imageKey.value += 1;
+}
+
+function zoomIn() { zoom.value = Math.min(3, zoom.value + 0.25); }
+function zoomOut() { zoom.value = Math.max(0.5, zoom.value - 0.25); }
+function rotateImage() { rotation.value = (rotation.value + 90) % 360; }
+function toggleZoom() { zoom.value = zoom.value === 1 ? 2 : 1; }
+function onImageWheel(event) { event.deltaY < 0 ? zoomIn() : zoomOut(); }
 
 function firstStageWithImages() {
     return GALLERY_STAGES.find((tab) => (stages.value[tab.key]?.length ?? 0) > 0)?.key ?? 'terminal';
@@ -476,6 +531,7 @@ watch(
 
 watch(currentUrl, (url) => {
     if (url && props.visible) {
+        resetImageView();
         preloadAdjacentImages();
     }
 });
@@ -491,6 +547,70 @@ onBeforeUnmount(() => {
 </script>
 
 <style>
+.gallery-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: grid;
+    place-items: center;
+    padding: 4.5rem 1.25rem 7rem;
+    background:
+        radial-gradient(circle at 50% 45%, rgb(20 45 43 / 72%), transparent 48%),
+        rgb(3 10 10 / 94%);
+    backdrop-filter: blur(8px);
+}
+
+.gallery-image-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.gallery-preview-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+    transition: transform 0.2s ease;
+    transform-origin: center;
+    user-select: none;
+}
+
+.gallery-image-state {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    color: #d8e6e4;
+    font-size: 0.85rem;
+}
+
+.gallery-image-state i { color: var(--verpex-cyan); font-size: 1.7rem; }
+
+.gallery-image-state--error button {
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--verpex-cyan);
+    color: #061615;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .gallery-chrome {
     position: fixed;
     inset-inline: max(16px, env(safe-area-inset-left, 0px));
@@ -624,6 +744,13 @@ onBeforeUnmount(() => {
     white-space: nowrap;
 }
 
+.gallery-action-btn--icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    justify-content: center;
+    padding: 0;
+}
+
 .gallery-stage-tab {
     display: inline-flex;
     align-items: center;
@@ -740,6 +867,10 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 640px) {
+    .gallery-modal { padding: 4rem 0.4rem 10.5rem; }
+    .gallery-image-stage { border-radius: 10px; }
+    .gallery-preview-image { border-radius: 8px; }
+
     .gallery-chrome {
         inset-inline: 8px;
         bottom: max(8px, env(safe-area-inset-bottom, 0px));
