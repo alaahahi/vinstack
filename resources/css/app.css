@@ -14,9 +14,14 @@
     --vs-zinc-900: #18181b;
     --vs-zinc-950: #09090b;
 
-    --admin-radius: 12px;
-    --admin-radius-sm: 8px;
-    --admin-accent: #3b82f6;
+    --admin-radius: 18px;
+    --admin-radius-sm: 10px;
+    --admin-accent: #12b5d6;
+    --verpex-ink: #071817;
+    --verpex-ink-soft: #102321;
+    --verpex-blue: #28528f;
+    --verpex-cyan: #12b5d6;
+    --verpex-cyan-dark: #087d96;
 
     --vs-btn-radius: 9999px;
     --vs-btn-padding-x: 1.25rem;
@@ -86,13 +91,13 @@
     --vs-log-surface-failed: #fffbfb;
 
     /* Navy chrome (admin sidebar + dealer header/footer) */
-    --admin-sidebar-bg: #1e3a5f;
+    --admin-sidebar-bg: var(--verpex-ink);
     --admin-sidebar-border: rgba(255, 255, 255, 0.1);
-    --admin-sidebar-text: #e8f1fb;
-    --admin-sidebar-muted: #a8c5e0;
-    --admin-sidebar-active: rgba(147, 197, 253, 0.18);
-    --admin-sidebar-active-text: #dbeafe;
-    --admin-content-bg: var(--vs-zinc-100);
+    --admin-sidebar-text: #f5f8f8;
+    --admin-sidebar-muted: #9aadaa;
+    --admin-sidebar-active: rgba(255, 255, 255, 0.06);
+    --admin-sidebar-active-text: #ffffff;
+    --admin-content-bg: #f4f6f8;
     --admin-surface: var(--vs-surface);
     --admin-border: var(--vs-zinc-200);
     --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
@@ -101,12 +106,12 @@
     --admin-topbar-title: var(--admin-sidebar-text);
     --admin-topbar-subtitle: var(--admin-sidebar-muted);
 
-    --dealer-header-bg: #1e3a5f;
-    --dealer-header-text: #e8f1fb;
-    --dealer-header-muted: #a8c5e0;
-    --dealer-nav-hover: #2c4f7c;
-    --dealer-nav-active: #3b6199;
-    --dealer-content-bg: var(--vs-zinc-100);
+    --dealer-header-bg: var(--verpex-ink);
+    --dealer-header-text: #f5f8f8;
+    --dealer-header-muted: #9aadaa;
+    --dealer-nav-hover: #102b29;
+    --dealer-nav-active: #143432;
+    --dealer-content-bg: #f4f6f8;
     --dealer-page-title: var(--vs-zinc-500);
 
     --login-bg: var(--vs-zinc-100);
@@ -151,8 +156,8 @@
     --vs-btn-cta-bg: var(--admin-accent);
     --vs-btn-cta-border: var(--admin-accent);
     --vs-btn-cta-color: #ffffff;
-    --vs-btn-cta-hover-bg: #2563eb;
-    --vs-btn-cta-hover-border: #2563eb;
+    --vs-btn-cta-hover-bg: var(--verpex-cyan-dark);
+    --vs-btn-cta-hover-border: var(--verpex-cyan-dark);
     --vs-btn-login-bg: var(--login-accent);
     --vs-btn-login-border: var(--login-accent);
     --vs-btn-login-color: #ffffff;
@@ -187,8 +192,8 @@
     --vs-btn-primary-bg: var(--admin-accent);
     --vs-btn-primary-border: var(--admin-accent);
     --vs-btn-primary-color: #ffffff;
-    --vs-btn-primary-hover-bg: #2563eb;
-    --vs-btn-primary-hover-border: #2563eb;
+    --vs-btn-primary-hover-bg: var(--verpex-cyan-dark);
+    --vs-btn-primary-hover-border: var(--verpex-cyan-dark);
     --vs-btn-success-bg: #15803d;
     --vs-btn-success-border: #15803d;
     --vs-btn-success-color: #ffffff;
@@ -234,13 +239,13 @@
     --vs-log-surface-failed: rgba(69, 10, 10, 0.55);
 
     /* Darker navy chrome for dark theme */
-    --admin-sidebar-bg: #0f2847;
+    --admin-sidebar-bg: #04100f;
     --admin-sidebar-border: rgba(255, 255, 255, 0.1);
     --admin-sidebar-text: #e8f1fb;
-    --admin-sidebar-muted: #93b8dd;
-    --admin-sidebar-active: rgba(147, 197, 253, 0.22);
-    --admin-sidebar-active-text: #dbeafe;
-    --admin-content-bg: var(--vs-zinc-900);
+    --admin-sidebar-muted: #8ca29f;
+    --admin-sidebar-active: rgba(255, 255, 255, 0.07);
+    --admin-sidebar-active-text: #ffffff;
+    --admin-content-bg: #101817;
     --admin-surface: var(--vs-surface);
     --admin-border: var(--vs-zinc-700);
     --admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -249,12 +254,12 @@
     --admin-topbar-title: var(--admin-sidebar-text);
     --admin-topbar-subtitle: var(--admin-sidebar-muted);
 
-    --dealer-header-bg: #0f2847;
-    --dealer-header-text: #e8f1fb;
-    --dealer-header-muted: #93b8dd;
-    --dealer-nav-hover: #1a3d5e;
-    --dealer-nav-active: #234f75;
-    --dealer-content-bg: var(--vs-zinc-900);
+    --dealer-header-bg: #04100f;
+    --dealer-header-text: #f5f8f8;
+    --dealer-header-muted: #8ca29f;
+    --dealer-nav-hover: #102b29;
+    --dealer-nav-active: #143432;
+    --dealer-content-bg: #101817;
     --dealer-page-title: var(--vs-zinc-400);
 
     --login-bg: var(--vs-zinc-950);
@@ -299,8 +304,8 @@
     --vs-btn-cta-bg: var(--admin-accent);
     --vs-btn-cta-border: var(--admin-accent);
     --vs-btn-cta-color: #f8fafc;
-    --vs-btn-cta-hover-bg: #2563eb;
-    --vs-btn-cta-hover-border: #2563eb;
+    --vs-btn-cta-hover-bg: var(--verpex-cyan-dark);
+    --vs-btn-cta-hover-border: var(--verpex-cyan-dark);
     --vs-btn-login-bg: var(--login-accent);
     --vs-btn-login-border: var(--login-accent);
     --vs-btn-login-color: #ffffff;
@@ -335,8 +340,8 @@
     --vs-btn-primary-bg: var(--admin-accent);
     --vs-btn-primary-border: var(--admin-accent);
     --vs-btn-primary-color: #f8fafc;
-    --vs-btn-primary-hover-bg: #2563eb;
-    --vs-btn-primary-hover-border: #2563eb;
+    --vs-btn-primary-hover-bg: var(--verpex-cyan-dark);
+    --vs-btn-primary-hover-border: var(--verpex-cyan-dark);
     --vs-btn-success-bg: #166534;
     --vs-btn-success-border: #15803d;
     --vs-btn-success-color: #ffffff;

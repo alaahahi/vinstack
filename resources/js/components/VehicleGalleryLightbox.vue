@@ -32,6 +32,10 @@
             @touchstart.stop
         >
             <div class="gallery-chrome__row" role="tablist" aria-label="Photo stages">
+                <div class="gallery-identity">
+                    <strong>{{ label }}</strong>
+                    <span>{{ activeStageLabel }} · {{ activeIndex + 1 }} / {{ activeImages.length }}</span>
+                </div>
                 <button
                     v-for="tab in tabs"
                     :key="tab.key"
@@ -488,21 +492,19 @@ onBeforeUnmount(() => {
 
 <style>
 .gallery-chrome {
-    --gallery-chrome-h: 58px;
     position: fixed;
-    top: 0;
-    inset-inline: 0;
+    inset-inline: max(16px, env(safe-area-inset-left, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
     z-index: 11050;
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding:
-        max(8px, env(safe-area-inset-top, 0px))
-        max(52px, calc(env(safe-area-inset-end, 0px) + 40px))
-        8px
-        max(8px, env(safe-area-inset-start, 0px));
-    background: linear-gradient(180deg, rgb(9 9 11 / 0.97) 0%, rgb(9 9 11 / 0.88) 100%);
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 0.65rem;
+    background: rgb(7 24 23 / 94%);
+    border: 1px solid rgb(18 181 214 / 26%);
+    border-radius: 20px;
+    box-shadow: 0 18px 60px rgb(0 0 0 / 45%);
+    backdrop-filter: blur(18px);
     pointer-events: auto;
 }
 
@@ -510,9 +512,29 @@ onBeforeUnmount(() => {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.4rem 0.55rem;
 }
+
+.gallery-identity {
+    min-width: 10rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-inline-end: auto;
+    padding-inline: 0.45rem;
+    color: #fff;
+}
+
+.gallery-identity strong {
+    max-width: 16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.82rem;
+}
+
+.gallery-identity span { color: #9fb5b2; font-size: 0.68rem; }
 
 .gallery-stage-bar {
     display: contents;
@@ -532,7 +554,7 @@ onBeforeUnmount(() => {
     height: 40px;
     border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 999px;
-    background: rgb(24 24 27 / 72%);
+    background: rgb(255 255 255 / 7%);
     color: #fff;
     cursor: pointer;
     display: grid;
@@ -553,7 +575,7 @@ onBeforeUnmount(() => {
     text-align: center;
     padding: 0.28rem 0.55rem;
     border-radius: 999px;
-    background: rgb(24 24 27 / 72%);
+    background: rgb(255 255 255 / 7%);
     color: rgb(255 255 255 / 92%);
     font-size: 0.74rem;
     font-weight: 600;
@@ -575,7 +597,7 @@ onBeforeUnmount(() => {
     padding: 0.38rem 0.75rem;
     border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 999px;
-    background: rgb(24 24 27 / 72%);
+    background: rgb(255 255 255 / 7%);
     color: rgb(255 255 255 / 92%);
     font-size: 0.78rem;
     font-weight: 600;
@@ -588,7 +610,8 @@ onBeforeUnmount(() => {
 }
 
 .gallery-action-btn:hover:not(:disabled) {
-    background: rgb(39 39 42 / 88%);
+    background: rgb(18 181 214 / 18%);
+    border-color: rgb(18 181 214 / 42%);
     color: #fff;
 }
 
@@ -608,7 +631,7 @@ onBeforeUnmount(() => {
     padding: 0.3rem 0.62rem;
     border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 999px;
-    background: rgb(24 24 27 / 72%);
+    background: rgb(255 255 255 / 7%);
     color: rgb(255 255 255 / 82%);
     font-size: 0.74rem;
     font-weight: 600;
@@ -621,14 +644,14 @@ onBeforeUnmount(() => {
 }
 
 .gallery-stage-tab:hover {
-    background: rgb(39 39 42 / 88%);
+    background: rgb(255 255 255 / 12%);
     color: #fff;
 }
 
 .gallery-stage-tab.active {
-    background: #fff;
-    color: #18181b;
-    border-color: #fff;
+    background: #12b5d6;
+    color: #061615;
+    border-color: #12b5d6;
 }
 
 .gallery-stage-count {
@@ -645,7 +668,7 @@ onBeforeUnmount(() => {
 }
 
 .gallery-stage-tab.active .gallery-stage-count {
-    background: #18181b;
+    background: #061615;
     color: #fff;
 }
 
@@ -654,7 +677,7 @@ onBeforeUnmount(() => {
 }
 
 .vel-modal .vel-img-wrapper {
-    top: calc(50% + 12px) !important;
+    top: calc(50% - 30px) !important;
 }
 
 .vel-modal .vel-toolbar {
@@ -667,14 +690,16 @@ onBeforeUnmount(() => {
 }
 
 .vel-modal .vel-img {
-    max-width: calc(100vw - 16px) !important;
-    max-height: calc(100dvh - 96px) !important;
+    max-width: calc(100vw - 32px) !important;
+    max-height: calc(100dvh - 132px) !important;
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
     object-fit: contain;
     touch-action: pinch-zoom;
 }
 
 .vel-modal .vel-img-title {
-    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    bottom: max(94px, calc(env(safe-area-inset-bottom, 0px) + 86px)) !important;
     max-width: min(96vw, 72rem);
     white-space: normal;
     line-height: 1.35;
@@ -694,8 +719,8 @@ onBeforeUnmount(() => {
     display: grid;
     place-items: center;
     border-radius: 999px;
-    border: 1px solid rgb(255 255 255 / 25%);
-    background: rgb(24 24 27 / 92%);
+    border: 1px solid rgb(18 181 214 / 36%);
+    background: rgb(7 24 23 / 94%);
     color: #fff;
     cursor: pointer;
     backdrop-filter: blur(8px);
@@ -706,7 +731,8 @@ onBeforeUnmount(() => {
 }
 
 .gallery-close-btn:hover {
-    background: rgb(39 39 42 / 95%);
+    background: #12b5d6;
+    color: #061615;
 }
 
 .gallery-close-btn i {
@@ -715,8 +741,19 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
     .gallery-chrome {
-        --gallery-chrome-h: 96px;
-        padding-inline-end: max(52px, calc(env(safe-area-inset-end, 0px) + 40px));
+        inset-inline: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom, 0px));
+        padding: 0.5rem;
+        border-radius: 16px;
+    }
+
+    .gallery-chrome__row { justify-content: center; }
+
+    .gallery-identity {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        text-align: center;
     }
 
     .gallery-nav-bar {
@@ -739,12 +776,15 @@ onBeforeUnmount(() => {
     }
 
     .vel-modal .vel-img-wrapper {
-        top: calc(50% + 28px) !important;
+        top: calc(50% - 54px) !important;
     }
 
     .vel-modal .vel-img {
-        max-width: calc(100vw - 8px) !important;
-        max-height: calc(100dvh - 128px) !important;
+        max-width: calc(100vw - 12px) !important;
+        max-height: calc(100dvh - 170px) !important;
+        border-radius: 8px;
     }
+
+    .vel-modal .vel-img-title { display: none !important; }
 }
 </style>

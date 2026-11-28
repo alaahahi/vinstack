@@ -65,8 +65,8 @@ onMounted(async () => {
     min-height: 8.5rem;
     padding: 1.35rem 1.5rem;
     background:
-        radial-gradient(circle at 85% 20%, rgb(96 165 250 / 24%), transparent 35%),
-        linear-gradient(135deg, #102b4c 0%, #1e4974 100%);
+        radial-gradient(circle at 85% 20%, rgb(18 181 214 / 24%), transparent 35%),
+        linear-gradient(135deg, #071817 0%, #123b3a 100%);
     color: #fff;
     border-radius: 18px;
     overflow: hidden;

@@ -319,11 +319,13 @@ watch(
 }
 
 .admin-nav__link.router-link-active {
-    background: rgb(255 255 255 / 12%);
+    background: rgb(255 255 255 / 6%);
     color: var(--admin-sidebar-active-text);
     font-weight: 600;
-    border-color: rgb(255 255 255 / 8%);
+    border-color: rgb(255 255 255 / 5%);
 }
+
+.admin-nav__link.router-link-active i { color: var(--verpex-cyan); }
 
 .admin-sidebar__footer {
     padding: 0.85rem;
@@ -429,21 +431,21 @@ watch(
     gap: 0.75rem;
     min-height: 5.5rem;
     padding: 0.85rem 2rem;
-    background: color-mix(in srgb, var(--vs-surface) 94%, transparent);
-    border-bottom: 1px solid var(--vs-border);
-    box-shadow: 0 1px 12px rgb(15 23 42 / 4%);
+    background: var(--verpex-ink);
+    border-bottom: 1px solid rgb(255 255 255 / 7%);
+    box-shadow: none;
     backdrop-filter: blur(18px);
 }
 
 .admin-topbar__actions :deep(.p-button),
 .admin-topbar__menu :deep(.p-button) {
-    color: var(--vs-text-secondary);
+    color: #f5f8f8;
 }
 
 .admin-topbar__actions :deep(.p-button:hover),
 .admin-topbar__menu :deep(.p-button:hover) {
-    background: var(--vs-surface-hover);
-    color: var(--vs-text);
+    background: rgb(255 255 255 / 8%);
+    color: #ffffff;
 }
 
 .admin-topbar__menu {
@@ -459,19 +461,19 @@ watch(
     margin: 0;
     font-size: 1.35rem;
     font-weight: 750;
-    color: var(--vs-text);
+    color: #ffffff;
     line-height: 1.25;
 }
 
 .admin-topbar__subtitle {
     margin: 0.2rem 0 0;
     font-size: 0.8rem;
-    color: var(--vs-text-muted);
+    color: #a8bbb8;
 }
 
 .admin-topbar__eyebrow {
     margin: 0 0 0.15rem;
-    color: var(--admin-accent);
+    color: var(--verpex-cyan);
     font-size: 0.64rem;
     font-weight: 750;
     letter-spacing: 0.1em;
@@ -494,6 +496,7 @@ watch(
     max-width: 1680px;
     margin: 0 auto;
     padding: 1.5rem 2rem 2rem;
+    background: linear-gradient(180deg, var(--verpex-blue) 0, var(--verpex-blue) 8.5rem, transparent 8.5rem);
 }
 
 @media (min-width: 768px) {

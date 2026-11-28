@@ -462,10 +462,12 @@ onUnmounted(() => {
 }
 
 .nav-link.router-link-active {
-    background: rgb(255 255 255 / 12%);
+    background: rgb(255 255 255 / 6%);
     color: #fff;
-    border-color: rgb(255 255 255 / 0.14);
+    border-color: rgb(255 255 255 / 5%);
 }
+
+.nav-link.router-link-active i { color: var(--verpex-cyan); }
 
 .sidebar-account {
     margin-top: auto;
@@ -535,12 +537,15 @@ onUnmounted(() => {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    border-bottom: 1px solid var(--vs-border);
+    padding-inline: 1.25rem;
+    border: 0;
+    border-radius: 0 0 18px 18px;
+    background: var(--verpex-blue);
 }
 
 .content-header__eyebrow {
     margin: 0 0 0.2rem;
-    color: var(--vs-text-muted);
+    color: #b9eefa;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -550,14 +555,14 @@ onUnmounted(() => {
     margin: 0;
     font-size: 1.45rem;
     font-weight: 750;
-    color: var(--vs-text);
+    color: #ffffff;
 }
 
 .content-header__account {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    color: var(--vs-text-muted);
+    color: #d8e6f6;
     font-size: 0.8rem;
 }
 
@@ -567,8 +572,8 @@ onUnmounted(() => {
     display: grid;
     place-items: center;
     border-radius: 10px;
-    color: var(--admin-accent);
-    background: color-mix(in srgb, var(--admin-accent) 10%, transparent);
+    color: #ffffff;
+    background: rgb(255 255 255 / 10%);
 }
 
 .mobile-nav {
@@ -648,8 +653,8 @@ onUnmounted(() => {
     }
 
     .mobile-nav__link.router-link-active {
-        color: var(--admin-accent);
-        background: color-mix(in srgb, var(--admin-accent) 10%, transparent);
+        color: var(--verpex-cyan);
+        background: color-mix(in srgb, var(--verpex-cyan) 10%, transparent);
     }
 
     .mobile-nav__link i { font-size: 1.05rem; }
