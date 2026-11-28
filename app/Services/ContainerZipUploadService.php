@@ -19,6 +19,7 @@ class ContainerZipUploadService
     public function __construct(
         protected ContainerImageService $images,
         protected ContainerService $containers,
+        protected ImageOptimizer $imageOptimizer,
     ) {}
 
     /**
@@ -209,6 +210,7 @@ class ContainerZipUploadService
             }
 
             file_put_contents($target, $bytes);
+            $this->imageOptimizer->optimize($target);
 
             $entries[] = [
                 'name' => $basename,

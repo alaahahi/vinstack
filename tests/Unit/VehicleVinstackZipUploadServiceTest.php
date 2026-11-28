@@ -6,6 +6,7 @@ use App\Enums\VehicleSource;
 use App\Enums\VehicleStatus;
 use App\Models\Vehicle;
 use App\Services\CloudinaryService;
+use App\Services\ImageOptimizer;
 use App\Services\VehicleUploadedImageService;
 use App\Services\VehicleVinstackZipUploadService;
 use App\Services\VinstackGalleryService;
@@ -104,7 +105,7 @@ class VehicleVinstackZipUploadServiceTest extends TestCase
         $cloudinary = $this->createMock(CloudinaryService::class);
         $cloudinary->method('isConfigured')->willReturn(false);
 
-        return new VehicleVinstackZipUploadService($gallery, $uploadedImages, $cloudinary);
+        return new VehicleVinstackZipUploadService($gallery, $uploadedImages, $cloudinary, new ImageOptimizer);
     }
 
     /**

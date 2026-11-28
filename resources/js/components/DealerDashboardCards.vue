@@ -1,12 +1,12 @@
 <template>
     <section class="dealer-dashboard">
         <div class="welcome-card">
-            <div>
+            <div class="welcome-copy">
                 <p class="welcome-label">{{ t('dealerDashboard.welcome') }}</p>
                 <h2 class="welcome-title">{{ companyName }}</h2>
                 <p v-if="auth.user?.name" class="welcome-sub">{{ auth.user.name }}</p>
             </div>
-            <i class="pi pi-building welcome-icon" aria-hidden="true" />
+            <span class="welcome-icon"><i class="pi pi-building" aria-hidden="true" /></span>
         </div>
 
         <div class="stats-grid">
@@ -51,10 +51,10 @@ onMounted(async () => {
 
 <style scoped>
 .dealer-dashboard {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(18rem, 1.4fr) minmax(18rem, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
 }
 
 .welcome-card {
@@ -62,10 +62,14 @@ onMounted(async () => {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 1.25rem;
-    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    min-height: 8.5rem;
+    padding: 1.35rem 1.5rem;
+    background:
+        radial-gradient(circle at 85% 20%, rgb(96 165 250 / 24%), transparent 35%),
+        linear-gradient(135deg, #102b4c 0%, #1e4974 100%);
     color: #fff;
-    border-radius: 12px;
+    border-radius: 18px;
+    overflow: hidden;
 }
 
 .welcome-label {
@@ -76,7 +80,7 @@ onMounted(async () => {
 
 .welcome-title {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     font-weight: 700;
 }
 
@@ -87,14 +91,21 @@ onMounted(async () => {
 }
 
 .welcome-icon {
-    font-size: 2rem;
-    opacity: 0.35;
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 15px;
+    background: rgb(255 255 255 / 10%);
+    font-size: 1.35rem;
 }
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 0.85rem;
 }
 
 .stat-card {
@@ -102,30 +113,33 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 1rem 1.1rem;
-    background: #fff;
-    border: 1px solid #ececef;
-    border-radius: 12px;
+    min-height: 8.5rem;
+    justify-content: center;
+    padding: 1.15rem;
+    background: var(--vs-surface);
+    border: 1px solid var(--vs-border);
+    border-radius: 18px;
     text-decoration: none;
     color: inherit;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .stat-card:hover {
-    border-color: #d4d4d8;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+    border-color: color-mix(in srgb, var(--admin-accent) 35%, var(--vs-border));
+    box-shadow: 0 10px 24px rgb(15 23 42 / 8%);
+    transform: translateY(-2px);
 }
 
 .stat-value {
     font-size: 1.6rem;
     font-weight: 700;
-    color: #18181b;
+    color: var(--vs-text);
     font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
     font-size: 0.82rem;
-    color: #71717a;
+    color: var(--vs-text-muted);
 }
 
 .stat-icon {
@@ -133,17 +147,37 @@ onMounted(async () => {
     top: 1rem;
     inset-inline-end: 1rem;
     font-size: 1.25rem;
-    color: #a1a1aa;
-    opacity: 0.5;
+    color: var(--admin-accent);
+    opacity: 0.65;
 }
 
 .stat-card--containers .stat-value {
     color: #0f766e;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 1100px) {
+    .dealer-dashboard { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
     .stats-grid {
-        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    .welcome-card,
+    .stat-card {
+        min-height: 7.25rem;
+    }
+
+    .welcome-card { padding: 1.15rem; }
+    .welcome-title { font-size: 1.15rem; }
+    .stat-value { font-size: 1.35rem; }
+    .stat-card { padding: 0.9rem; }
+    .stat-icon { top: 0.85rem; inset-inline-end: 0.85rem; }
+
+    .welcome-icon {
+        width: 2.75rem;
+        height: 2.75rem;
     }
 }
 </style>

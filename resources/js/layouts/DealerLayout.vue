@@ -1,6 +1,6 @@
 <template>
-    <div class="layout">
-        <header class="header">
+    <div class="dealer-shell">
+        <aside class="dealer-sidebar">
             <div class="header-top">
                 <div class="brand">
                     <div class="brand-logo-frame">
@@ -88,18 +88,43 @@
                     <span>{{ item.label }}</span>
                 </RouterLink>
             </nav>
-        </header>
+            <div class="sidebar-account">
+                <span class="sidebar-account__avatar"><i class="pi pi-user" /></span>
+                <span class="sidebar-account__copy">
+                    <strong>{{ dealerCompanyName }}</strong>
+                    <small>{{ auth.user?.phone || t('navigation.account') }}</small>
+                </span>
+            </div>
+        </aside>
 
         <main class="content">
-            <div v-if="pageTitle" class="page-title-bar">
-                <h1 class="page-title">{{ pageTitle }}</h1>
-            </div>
+            <header class="content-header">
+                <div>
+                    <p class="content-header__eyebrow">KAML KAMAL</p>
+                    <h1 v-if="pageTitle" class="page-title">{{ pageTitle }}</h1>
+                </div>
+                <div class="content-header__account">
+                    <span>{{ dealerCompanyName }}</span>
+                    <i class="pi pi-building" />
+                </div>
+            </header>
             <div class="content-body">
                 <RouterView />
             </div>
+            <DealerFooter />
         </main>
 
-        <DealerFooter />
+        <nav class="mobile-nav" :aria-label="t('navigation.dealerNav')">
+            <RouterLink
+                v-for="item in navItems"
+                :key="`mobile-${item.name}`"
+                :to="{ name: item.name }"
+                class="mobile-nav__link"
+            >
+                <i :class="item.icon" />
+                <span>{{ item.label }}</span>
+            </RouterLink>
+        </nav>
     </div>
 </template>
 
@@ -210,26 +235,27 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.layout {
+.dealer-shell {
     min-height: 100dvh;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    background: var(--dealer-content-bg);
     overflow-x: clip;
 }
 
-.header {
-    grid-column: 1 / -1;
+.dealer-sidebar {
     background: var(--dealer-header-bg);
     color: var(--dealer-header-text);
-    padding: 0.8rem 1.25rem 0.7rem;
+    padding: 1.25rem 1rem;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0.7rem;
+    gap: 1.5rem;
     position: sticky;
     top: 0;
-    z-index: 20;
+    height: 100vh;
+    z-index: 30;
+    border-inline-end: 1px solid rgb(255 255 255 / 8%);
 }
 
 .header-top {
@@ -245,6 +271,15 @@ onUnmounted(() => {
     align-items: center;
     gap: 0.65rem;
     min-width: 0;
+}
+
+.brand-logo-frame {
+    width: 4.25rem;
+    flex: 0 0 auto;
+}
+
+.brand-logo {
+    width: 100%;
 }
 
 .brand-text {
@@ -285,7 +320,10 @@ onUnmounted(() => {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 0.7rem;
+    width: 2.65rem;
+    height: 2.65rem;
+    justify-content: center;
+    padding: 0;
     border: 1px solid rgb(255 255 255 / 14%);
     border-radius: 999px;
     background: rgb(255 255 255 / 0.06);
@@ -300,8 +338,11 @@ onUnmounted(() => {
 }
 
 .header-menu-trigger__label {
-    font-size: 0.8rem;
-    font-weight: 600;
+    display: none;
+}
+
+.header-menu-trigger .pi-ellipsis-v {
+    display: none;
 }
 
 .header-menu-panel {
@@ -394,9 +435,9 @@ onUnmounted(() => {
 
 .nav {
     display: flex;
-    gap: 0.45rem;
+    flex-direction: column;
+    gap: 0.4rem;
     width: 100%;
-    flex-wrap: nowrap;
 }
 
 .nav-link {
@@ -405,12 +446,11 @@ onUnmounted(() => {
     gap: 0.4rem;
     color: var(--dealer-header-text);
     text-decoration: none;
-    justify-content: center;
-    flex: 1 1 0;
-    padding: 0.55rem 0.8rem;
-    border: 1px solid rgb(255 255 255 / 0.08);
-    border-radius: 999px;
-    font-size: 0.84rem;
+    justify-content: flex-start;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 0.9rem;
     font-weight: 600;
     background: rgb(255 255 255 / 0.04);
     transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
@@ -422,10 +462,47 @@ onUnmounted(() => {
 }
 
 .nav-link.router-link-active {
-    background: var(--dealer-nav-active);
+    background: rgb(255 255 255 / 12%);
     color: #fff;
     border-color: rgb(255 255 255 / 0.14);
 }
+
+.sidebar-account {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem;
+    border: 1px solid rgb(255 255 255 / 9%);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 5%);
+}
+
+.sidebar-account__avatar {
+    width: 2.35rem;
+    height: 2.35rem;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 10%);
+}
+
+.sidebar-account__copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.sidebar-account__copy strong,
+.sidebar-account__copy small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-account__copy strong { font-size: 0.8rem; }
+.sidebar-account__copy small { color: var(--dealer-header-muted); font-size: 0.7rem; }
 
 .nav-link i {
     font-size: 0.9rem;
@@ -433,82 +510,160 @@ onUnmounted(() => {
 }
 
 .content {
-    flex: 1;
-    padding: 1rem 1.25rem 1.5rem;
-    background: var(--dealer-content-bg);
     min-width: 0;
+    min-height: 100vh;
+    padding: 0 2rem;
+    background: var(--dealer-content-bg);
     display: flex;
     flex-direction: column;
-    min-height: 0;
 }
 
 .content-body {
     flex: 1;
     min-width: 0;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
 }
 
-.page-title-bar {
-    margin-bottom: 0.75rem;
+.content-header {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto 1.25rem;
+    min-height: 5.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--vs-border);
+}
+
+.content-header__eyebrow {
+    margin: 0 0 0.2rem;
+    color: var(--vs-text-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
 }
 
 .page-title {
     margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--dealer-page-title);
+    font-size: 1.45rem;
+    font-weight: 750;
+    color: var(--vs-text);
 }
 
-@media (max-width: 640px) {
-    .header {
-        padding: 0.75rem 1rem 0.65rem;
-        isolation: isolate;
+.content-header__account {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--vs-text-muted);
+    font-size: 0.8rem;
+}
+
+.content-header__account i {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--admin-accent);
+    background: color-mix(in srgb, var(--admin-accent) 10%, transparent);
+}
+
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .dealer-shell {
+        display: block;
+    }
+
+    .dealer-sidebar {
+        position: sticky;
+        height: auto;
+        min-height: 4.5rem;
+        padding: 0.65rem 1rem;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .dealer-sidebar .nav,
+    .sidebar-account {
+        display: none;
     }
 
     .header-top {
-        align-items: flex-start;
-    }
-
-    .nav {
-        gap: 0.4rem;
-    }
-
-    .nav-link {
-        justify-content: center;
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: rgba(255, 255, 255, 0.08);
+        width: 100%;
     }
 
     .content {
-        padding: 0.85rem 1rem 1.25rem;
+        min-height: calc(100vh - 4.5rem);
+        padding: 0 1rem 6rem;
     }
 
-    .brand h2 {
-        font-size: 0.95rem;
+    .content-header {
+        min-height: 4.75rem;
+        margin-bottom: 1rem;
     }
 
-    .brand-logo {
-        width: 4rem;
+    .content-header__account,
+    .brand-tagline,
+    .brand-sub {
+        display: none;
     }
 
-    .header-menu-trigger {
-        min-height: 44px;
-        padding-inline: 0.65rem;
+    .page-title {
+        font-size: 1.25rem;
     }
+
+    .mobile-nav {
+        position: fixed;
+        z-index: 40;
+        inset-inline: 0.75rem;
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 0.4rem;
+        border: 1px solid var(--vs-border);
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--vs-surface) 92%, transparent);
+        box-shadow: 0 12px 36px rgb(15 23 42 / 18%);
+        backdrop-filter: blur(18px);
+    }
+
+    .mobile-nav__link {
+        min-height: 3.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        border-radius: 13px;
+        color: var(--vs-text-muted);
+        font-size: 0.68rem;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .mobile-nav__link.router-link-active {
+        color: var(--admin-accent);
+        background: color-mix(in srgb, var(--admin-accent) 10%, transparent);
+    }
+
+    .mobile-nav__link i { font-size: 1.05rem; }
+}
+
+@media (max-width: 480px) {
+    .brand-logo-frame { width: 3.5rem; }
+    .brand h2 { font-size: 0.9rem; }
 
     .header-menu-panel {
-        width: min(20rem, calc(100vw - 2rem));
-    }
-
-    .header-menu-control {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.45rem;
-    }
-
-    .nav-link {
-        min-height: 44px;
-        padding: 0.52rem 0.45rem;
-        font-size: 0.8rem;
+        position: fixed;
+        top: 4.75rem;
+        inset-inline: 1rem;
+        width: auto;
     }
 }
 </style>

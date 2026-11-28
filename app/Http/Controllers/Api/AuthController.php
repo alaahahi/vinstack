@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\LoginRequest;
 use App\Models\Dealer;
+use App\Models\PersonalAccessToken;
 use App\Models\User;
+use App\Services\Auth\SpaAccessTokenService;
 use App\Support\PhoneNormalizer;
 use App\Support\TwoFactorToken;
 use Illuminate\Http\JsonResponse;
@@ -34,10 +36,19 @@ class AuthController extends Controller
         ]);
     }
 
-    public function logout(Request $request): JsonResponse
+    public function logout(Request $request, SpaAccessTokenService $tokens): JsonResponse
     {
-        // Stateless SPA tokens live only in the browser — nothing to delete in SQLite.
-        $request->user()->currentAccessToken()?->delete();
+        $current = $request->user()?->currentAccessToken();
+        $tokens->revoke($request->bearerToken());
+        $tokens->revokeCurrent($current instanceof PersonalAccessToken ? $current : null);
+        $current?->delete();
+
+        Auth::guard('web')->logout();
+
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         return response()->json(['message' => 'Logged out']);
     }
@@ -88,15 +99,17 @@ class AuthController extends Controller
 
     private function loginWithEmail(string $email, string $password): JsonResponse
     {
-        if (! Auth::attempt(['email' => $email, 'password' => $password])) {
+        $web = Auth::guard('web');
+
+        if (! $web->attempt(['email' => $email, 'password' => $password])) {
             throw ValidationException::withMessages([
                 'email' => ['بيانات الدخول غير صحيحة.'],
             ]);
         }
 
         /** @var User $user */
-        $user = Auth::user();
-        Auth::logout();
+        $user = $web->user();
+        $web->logout();
 
         return response()->json($this->issueToken($user));
     }

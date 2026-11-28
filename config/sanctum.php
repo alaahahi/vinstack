@@ -48,9 +48,11 @@ return [
     | considered expired. This will override any values set in the token's
     | "expires_at" attribute, but first-party sessions are not affected.
     |
+    | Counted from login (token issuance), not from last API activity.
+    |
     */
 
-    'expiration' => (int) env('SANCTUM_EXPIRATION', 525600), // 365 days (1 year)
+    'expiration' => (int) env('SANCTUM_EXPIRATION', 525600), // 365 days from login
 
     /*
     |--------------------------------------------------------------------------

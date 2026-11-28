@@ -76,6 +76,19 @@ class SpaAccessTokenServiceTest extends TestCase
         $this->assertSame(0, DB::table('personal_access_tokens')->count());
     }
 
+    public function test_revoke_rejects_the_signed_token(): void
+    {
+        $user = User::factory()->create(['role' => UserRole::Admin]);
+        $service = app(SpaAccessTokenService::class);
+        $token = $service->issue($user);
+
+        $this->assertNotNull(PersonalAccessToken::findToken($token));
+
+        $service->revoke($token);
+
+        $this->assertNull(PersonalAccessToken::findToken($token));
+    }
+
     public function test_legacy_db_token_is_migrated_via_response_header(): void
     {
         $user = User::factory()->create(['role' => UserRole::Admin]);

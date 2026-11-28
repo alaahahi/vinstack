@@ -61,6 +61,7 @@ export default {
         operations: 'العمليات',
         business: 'الأعمال',
         system: 'النظام',
+        siteSubscription: 'اشتراك الموقع',
     },
     admin: {
         panel: 'لوحة الإدارة',
@@ -974,6 +975,27 @@ export default {
         enableFailed: 'تعذّر تفعيل المصادقة الثنائية',
         disableFailed: 'تعذّر إلغاء المصادقة الثنائية',
     },
+    siteSubscription: {
+        loading: 'جارٍ تحميل اشتراك الموقع...',
+        loadErrorTitle: 'تعذّر تحميل اشتراك الموقع',
+        save: 'حفظ الحالة',
+        saved: 'تم حفظ حالة الاشتراك',
+        saveFailed: 'تعذّر حفظ حالة الاشتراك',
+        manualNotice: 'هذه الحالة مسجّلة يدوياً لاشتراك الموقع نفسه، وليست مرتبطة بحسابات التجار ولا ببوابة دفع.',
+        monitorNotice: 'الربط مع monitor.intellij-app.com غير مفعّل حالياً ولا يُجرى أي اتصال.',
+        statusLabel: 'حالة الاشتراك',
+        statusHint: 'القيمة الافتراضية: غير معروف.',
+        unknown: 'غير معروف',
+        paid: 'مدفوع',
+        unpaid: 'غير مدفوع',
+        updatedAt: 'آخر تحديث',
+        neverUpdated: 'لم تُحفظ حالة بعد',
+        datesTitle: 'تواريخ الاشتراك (اختيارية)',
+        datesHint: 'إذا أدخلت تاريخين يجب أن يكون الانتهاء في يوم البداية أو بعده.',
+        startsOn: 'تاريخ البداية',
+        endsOn: 'تاريخ النهاية',
+        clearDates: 'مسح التواريخ',
+    },
     pages: {
         admin: {
             dashboard: {
@@ -1003,6 +1025,10 @@ export default {
             containers: {
                 title: 'الحاويات',
                 subtitle: 'بيانات Vinstack — CNTR / BKG / SEAL والمسار',
+            },
+            siteSubscription: {
+                title: 'اشتراك الموقع',
+                subtitle: 'حالة اشتراك هذا الموقع — ليست حسابات التجار',
             },
             settings: {
                 title: 'إعدادات Vinstack',

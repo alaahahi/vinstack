@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\ManualVehicleController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\NujoomAlJazeeraImportController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
+use App\Http\Controllers\Admin\SiteSubscriptionController;
 use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\Admin\VehicleController as AdminVehicleController;
 use App\Http\Controllers\Admin\VehicleGalleryOrderController;
@@ -156,6 +157,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/system/backups/{filename}/download', [DatabaseBackupController::class, 'download']);
         Route::delete('/system/backups/{filename}', [DatabaseBackupController::class, 'destroy']);
         Route::post('/system/restore', [DatabaseBackupController::class, 'restore']);
+
+        Route::get('/site-subscription', [SiteSubscriptionController::class, 'show']);
+        Route::put('/site-subscription', [SiteSubscriptionController::class, 'update']);
 
         Route::get('/vinstack/settings', [VinstackSettingsController::class, 'show']);
         Route::put('/vinstack/settings', [VinstackSettingsController::class, 'update']);

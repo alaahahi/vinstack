@@ -3,12 +3,17 @@
         <DealerDashboardCards />
 
         <div class="toolbar">
-            <h2 class="section-title">{{ t('vehicles.listTitle') }}</h2>
-            <IconField class="search-field">
-                <InputIcon class="pi pi-search" />
-                <InputText v-model="search" :placeholder="t('vehicles.searchPlaceholder')" @keyup.enter="load" />
-            </IconField>
-            <Button icon="pi pi-refresh" :label="t('actions.refresh')" outlined :loading="loading" @click="load" />
+            <div class="toolbar__heading">
+                <h2 class="section-title">{{ t('vehicles.listTitle') }}</h2>
+                <span class="result-count">{{ total }}</span>
+            </div>
+            <div class="toolbar__actions">
+                <IconField class="search-field">
+                    <InputIcon class="pi pi-search" />
+                    <InputText v-model="search" :placeholder="t('vehicles.searchPlaceholder')" @keyup.enter="load" />
+                </IconField>
+                <Button icon="pi pi-refresh" :label="t('actions.refresh')" outlined :loading="loading" @click="load" />
+            </div>
         </div>
 
         <VehicleListPanel
@@ -127,28 +132,71 @@ onMounted(load);
 
 <style scoped>
 .vehicles-page {
-    /* max-width: 1400px; */
+    min-width: 0;
 }
 
 .toolbar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    justify-content: space-between;
+    gap: 1rem;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--vs-border);
+    border-radius: 16px;
+    background: var(--vs-surface);
+}
+
+.toolbar__heading,
+.toolbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.toolbar__actions {
+    flex: 1;
+    justify-content: flex-end;
 }
 
 .section-title {
     margin: 0;
-    flex: 1;
-    min-width: 8rem;
+    min-width: max-content;
     font-size: 1.1rem;
     font-weight: 600;
+}
+
+.result-count {
+    min-width: 1.75rem;
+    height: 1.75rem;
+    display: inline-grid;
+    place-items: center;
+    padding-inline: 0.45rem;
+    border-radius: 999px;
+    color: var(--admin-accent);
+    background: color-mix(in srgb, var(--admin-accent) 10%, transparent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .search-field {
     flex: 1;
     min-width: min(100%, 220px);
-    max-width: 320px;
+    max-width: 360px;
+}
+
+.search-field :deep(.p-inputtext) { width: 100%; }
+
+@media (max-width: 680px) {
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .toolbar__actions { width: 100%; }
+    .search-field { max-width: none; }
+    .toolbar__actions :deep(.p-button-label) { display: none; }
+    .toolbar__actions :deep(.p-button) { width: 2.75rem; flex: 0 0 2.75rem; }
 }
 </style>

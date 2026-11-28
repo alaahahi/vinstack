@@ -14,7 +14,7 @@ use ZipArchive;
 
 class VehicleVinstackZipUploadService
 {
-    public const MAX_ZIP_KILOBYTES = 102400;
+    public const MAX_ZIP_KILOBYTES = 153600;
 
     public const MAX_IMAGES_PER_ZIP = 100;
 
@@ -25,6 +25,7 @@ class VehicleVinstackZipUploadService
         protected VinstackGalleryService $gallery,
         protected VehicleUploadedImageService $uploadedImages,
         protected CloudinaryService $cloudinary,
+        protected ImageOptimizer $imageOptimizer,
     ) {}
 
     /**
@@ -316,6 +317,7 @@ class VehicleVinstackZipUploadService
             }
 
             file_put_contents($target, $bytes);
+            $this->imageOptimizer->optimize($target);
 
             $entries[] = [
                 'name' => $basename,

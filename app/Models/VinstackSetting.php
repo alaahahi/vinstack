@@ -30,6 +30,10 @@ class VinstackSetting extends Model
         'wa_queue_sender_id',
         'wa_queue_enabled',
         'dealer_notification_events',
+        'site_subscription_status',
+        'site_subscription_status_updated_at',
+        'site_subscription_starts_on',
+        'site_subscription_ends_on',
     ];
 
     protected function casts(): array
@@ -48,6 +52,9 @@ class VinstackSetting extends Model
             'wa_queue_enabled' => 'boolean',
             'image_transfer_async_enabled' => 'boolean',
             'dealer_notification_events' => 'array',
+            'site_subscription_status_updated_at' => 'datetime',
+            'site_subscription_starts_on' => 'date',
+            'site_subscription_ends_on' => 'date',
         ];
     }
 

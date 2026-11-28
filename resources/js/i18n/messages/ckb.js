@@ -61,6 +61,7 @@ export default {
         operations: 'کارگێڕی',
         business: 'بازرگانی',
         system: 'سیستەم',
+        siteSubscription: 'بەشداری ماڵپەڕ',
     },
     admin: {
         panel: 'پەڕەی بەڕێوەبەرایەتی',
@@ -974,6 +975,27 @@ export default {
         enableFailed: 'چالاککردن سەرکەوتوو نەبوو',
         disableFailed: 'ناچالاککردن سەرکەوتوو نەبوو',
     },
+    siteSubscription: {
+        loading: 'بارکردنی بەشداری ماڵپەڕ...',
+        loadErrorTitle: 'نەتوانرا بەشداری ماڵپەڕ باربکرێت',
+        save: 'پاشەکەوتکردنی دۆخ',
+        saved: 'دۆخی بەشداری پاشەکەوت کرا',
+        saveFailed: 'نەتوانرا دۆخی بەشداری پاشەکەوت بکرێت',
+        manualNotice: 'ئەم دۆخە بە دەستی بۆ خودی ماڵپەڕ تۆمار دەکرێت، نەک هەژماری بازرگانان و نەک دەروازەی پارەدان.',
+        monitorNotice: 'پەیوەندی داهاتوو لەگەڵ monitor.intellij-app.com چالاک نییە و هیچ پەیوەندییەک ناکرێت.',
+        statusLabel: 'دۆخی بەشداری',
+        statusHint: 'بنەڕەتی: نەزانراو.',
+        unknown: 'نەزانراو',
+        paid: 'دراوە',
+        unpaid: 'نەدراوە',
+        updatedAt: 'دوایین نوێکردنەوە',
+        neverUpdated: 'هێشتا دۆخ پاشەکەوت نەکراوە',
+        datesTitle: 'بەرواری بەشداری (ئارەزوومەندانە)',
+        datesHint: 'ئەگەر هەردوو بەروار بنووسرێت، کۆتایی دەبێت لە هەمان ڕۆژی دەستپێکردن یان دوای ئەو بێت.',
+        startsOn: 'بەرواری دەستپێکردن',
+        endsOn: 'بەرواری کۆتایی',
+        clearDates: 'سڕینەوەی بەروارەکان',
+    },
     pages: {
         admin: {
             dashboard: {
@@ -1003,6 +1025,10 @@ export default {
             containers: {
                 title: 'کۆنتەینەرەکان',
                 subtitle: 'داتای Vinstack: CNTR / BKG / SEAL و وردەکاریی ڕێگا',
+            },
+            siteSubscription: {
+                title: 'بەشداری ماڵپەڕ',
+                subtitle: 'دۆخی بەشداری ئەم ماڵپەڕە — نەک هەژماری بازرگانان',
             },
             settings: {
                 title: 'ڕێکخستنەکانی Vinstack',

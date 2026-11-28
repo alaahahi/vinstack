@@ -61,6 +61,7 @@ export default {
         operations: 'Operations',
         business: 'Business',
         system: 'System',
+        siteSubscription: 'Site subscription',
     },
     admin: {
         panel: 'Admin panel',
@@ -984,6 +985,27 @@ export default {
             specs: 'Specifications',
         },
     },
+    siteSubscription: {
+        loading: 'Loading site subscription…',
+        loadErrorTitle: 'Could not load site subscription',
+        save: 'Save status',
+        saved: 'Site subscription saved',
+        saveFailed: 'Could not save site subscription',
+        manualNotice: 'This status is recorded manually for the site itself. It is not dealer accounts and is not a payment gateway.',
+        monitorNotice: 'A future link to monitor.intellij-app.com is not enabled and no remote call is made.',
+        statusLabel: 'Subscription status',
+        statusHint: 'Default: unknown.',
+        unknown: 'Unknown',
+        paid: 'Paid',
+        unpaid: 'Unpaid',
+        updatedAt: 'Last updated',
+        neverUpdated: 'No status saved yet',
+        datesTitle: 'Subscription dates (optional)',
+        datesHint: 'If both dates are set, the end date must be on or after the start date.',
+        startsOn: 'Start date',
+        endsOn: 'End date',
+        clearDates: 'Clear dates',
+    },
     pages: {
         admin: {
             dashboard: {
@@ -1013,6 +1035,10 @@ export default {
             containers: {
                 title: 'Containers',
                 subtitle: 'Vinstack data: CNTR / BKG / SEAL and route details',
+            },
+            siteSubscription: {
+                title: 'Site subscription',
+                subtitle: 'Subscription status for this site — not dealer accounts',
             },
             settings: {
                 title: 'Vinstack settings',

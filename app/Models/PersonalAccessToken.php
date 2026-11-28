@@ -20,6 +20,8 @@ class PersonalAccessToken extends SanctumPersonalAccessToken
     /** @var bool */
     public $stateless = false;
 
+    public ?string $jti = null;
+
     public function markAsStateless(): void
     {
         $this->stateless = true;

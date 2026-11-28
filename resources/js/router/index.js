@@ -99,6 +99,15 @@ const routes = [
                 redirect: { name: 'admin.vehicles' },
             },
             {
+                path: 'site-subscription',
+                name: 'admin.siteSubscription',
+                component: () => import('../pages/admin/SiteSubscriptionPage.vue'),
+                meta: {
+                    titleKey: 'pages.admin.siteSubscription.title',
+                    subtitleKey: 'pages.admin.siteSubscription.subtitle',
+                },
+            },
+            {
                 path: 'settings',
                 name: 'admin.settings',
                 component: () => import('../pages/admin/SettingsPage.vue'),

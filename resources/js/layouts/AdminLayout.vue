@@ -18,7 +18,6 @@
                 </div>
                 <div class="admin-sidebar__titles">
                     <span class="admin-sidebar__name">KAML KAMAL</span>
-                    <span class="admin-sidebar__tagline">{{ t('common.brandTagline') }}</span>
                     <span class="admin-sidebar__role">{{ t('admin.panel') }}</span>
                 </div>
             </div>
@@ -49,10 +48,13 @@
                     class="admin-sidebar__profile-link"
                     @click="sidebarOpen = false"
                 >
-                    <i class="pi pi-user" />
-                    <span>{{ t('navigation.adminProfile') }}</span>
+                    <span class="admin-sidebar__avatar"><i class="pi pi-user" /></span>
+                    <span class="admin-sidebar__account-copy">
+                        <strong>{{ auth.user?.name || t('navigation.adminProfile') }}</strong>
+                        <small>{{ auth.user?.email || t('admin.systemAdmin') }}</small>
+                    </span>
+                    <i class="pi pi-angle-left admin-sidebar__account-arrow" />
                 </RouterLink>
-                <span v-if="auth.user?.name" class="admin-sidebar__user">{{ auth.user.name }}</span>
             </div>
         </aside>
 
@@ -69,6 +71,7 @@
                 />
 
                 <div class="admin-topbar__title-wrap">
+                    <p class="admin-topbar__eyebrow">KAML KAMAL · ADMIN</p>
                     <h1 class="admin-topbar__title">{{ pageTitle }}</h1>
                     <p v-if="pageSubtitle" class="admin-topbar__subtitle">{{ pageSubtitle }}</p>
                 </div>
@@ -144,6 +147,7 @@ const navGroups = computed(() => [
         key: 'system',
         label: t('navigation.system'),
         items: [
+            { name: 'admin.siteSubscription', label: t('navigation.siteSubscription'), icon: 'pi pi-verified' },
             { name: 'admin.settings', label: t('admin.settings'), icon: 'pi pi-cog' },
         ],
     },
@@ -204,7 +208,7 @@ watch(
 <style scoped>
 .admin-layout {
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 17rem minmax(0, 1fr);
     min-height: 100dvh;
     min-height: 100vh;
     background: var(--admin-content-bg);
@@ -226,26 +230,28 @@ watch(
     height: 100vh;
     overflow-y: auto;
     z-index: 30;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 18%) transparent;
 }
 
 .admin-sidebar__brand {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    text-align: center;
-    gap: 0.75rem;
-    padding: 1.25rem 1rem 1rem;
+    text-align: start;
+    gap: 0.8rem;
+    min-height: 5.5rem;
+    padding: 1rem;
     border-bottom: 1px solid var(--admin-sidebar-border);
 }
 
 .admin-sidebar__brand .brand-logo-frame {
-    width: 100%;
-    max-width: 9.5rem;
+    width: 4.25rem;
+    flex: 0 0 4.25rem;
 }
 
 .admin-sidebar__brand .brand-logo {
     width: 100%;
-    max-width: 7rem;
 }
 
 .admin-sidebar__titles {
@@ -256,31 +262,22 @@ watch(
 
 .admin-sidebar__name {
     font-weight: 700;
-    font-size: 0.95rem;
-    line-height: 1.2;
-}
-
-.admin-sidebar__tagline {
-    font-size: 0.62rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    color: var(--admin-sidebar-muted);
-    margin-top: 0.1rem;
+    font-size: 0.9rem;
     line-height: 1.2;
 }
 
 .admin-sidebar__role {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--admin-sidebar-muted);
     margin-top: 0.15rem;
 }
 
 .admin-nav {
     flex: 1;
-    padding: 0.75rem 0.65rem 1rem;
+    padding: 1rem 0.75rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.15rem;
 }
 
 .admin-nav__label {
@@ -290,7 +287,7 @@ watch(
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--admin-sidebar-muted);
-    padding: 0 0.5rem 0.35rem;
+    padding: 0 0.65rem 0.4rem;
 }
 
 .admin-nav__link {
@@ -299,8 +296,10 @@ watch(
     gap: 0.6rem;
     color: var(--admin-sidebar-text);
     text-decoration: none;
-    padding: 0.55rem 0.65rem;
-    border-radius: var(--admin-radius-sm);
+    min-height: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
     font-size: 0.88rem;
     transition: background 0.12s ease, color 0.12s ease;
     margin-bottom: 0.15rem;
@@ -320,13 +319,14 @@ watch(
 }
 
 .admin-nav__link.router-link-active {
-    background: var(--admin-sidebar-active);
+    background: rgb(255 255 255 / 12%);
     color: var(--admin-sidebar-active-text);
     font-weight: 600;
+    border-color: rgb(255 255 255 / 8%);
 }
 
 .admin-sidebar__footer {
-    padding: 0.85rem 1rem;
+    padding: 0.85rem;
     border-top: 1px solid var(--admin-sidebar-border);
     display: flex;
     flex-direction: column;
@@ -336,12 +336,13 @@ watch(
 .admin-sidebar__profile-link {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.65rem;
     color: var(--admin-sidebar-text);
     text-decoration: none;
-    font-size: 0.85rem;
-    padding: 0.45rem 0.5rem;
-    border-radius: var(--admin-radius-sm);
+    padding: 0.7rem;
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 5%);
     transition: background 0.12s ease, color 0.12s ease;
 }
 
@@ -356,19 +357,39 @@ watch(
     font-weight: 600;
 }
 
-.admin-sidebar__user {
-    font-size: 0.8rem;
-    color: var(--admin-sidebar-muted);
-    display: block;
+.admin-sidebar__avatar {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: 0 0 2.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgb(255 255 255 / 10%);
+}
+
+.admin-sidebar__account-copy {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.admin-sidebar__account-copy strong,
+.admin-sidebar__account-copy small {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
+.admin-sidebar__account-copy strong { font-size: 0.78rem; }
+.admin-sidebar__account-copy small { color: var(--admin-sidebar-muted); font-size: 0.67rem; }
+.admin-sidebar__account-arrow { color: var(--admin-sidebar-muted); font-size: 0.7rem; }
+
 .admin-nav__theme {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.5rem;
     width: 100%;
     box-sizing: border-box;
@@ -396,6 +417,7 @@ watch(
     display: flex;
     flex-direction: column;
     min-width: 0;
+    min-height: 100vh;
 }
 
 .admin-topbar {
@@ -405,21 +427,23 @@ watch(
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.85rem 1.25rem;
-    background: var(--admin-topbar-bg);
-    border-bottom: 1px solid var(--admin-topbar-border);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+    min-height: 5.5rem;
+    padding: 0.85rem 2rem;
+    background: color-mix(in srgb, var(--vs-surface) 94%, transparent);
+    border-bottom: 1px solid var(--vs-border);
+    box-shadow: 0 1px 12px rgb(15 23 42 / 4%);
+    backdrop-filter: blur(18px);
 }
 
 .admin-topbar__actions :deep(.p-button),
 .admin-topbar__menu :deep(.p-button) {
-    color: var(--admin-sidebar-text);
+    color: var(--vs-text-secondary);
 }
 
 .admin-topbar__actions :deep(.p-button:hover),
 .admin-topbar__menu :deep(.p-button:hover) {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: var(--vs-surface-hover);
+    color: var(--vs-text);
 }
 
 .admin-topbar__menu {
@@ -433,16 +457,24 @@ watch(
 
 .admin-topbar__title {
     margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--admin-topbar-title);
+    font-size: 1.35rem;
+    font-weight: 750;
+    color: var(--vs-text);
     line-height: 1.25;
 }
 
 .admin-topbar__subtitle {
     margin: 0.2rem 0 0;
     font-size: 0.8rem;
-    color: var(--admin-topbar-subtitle);
+    color: var(--vs-text-muted);
+}
+
+.admin-topbar__eyebrow {
+    margin: 0 0 0.15rem;
+    color: var(--admin-accent);
+    font-size: 0.64rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
 }
 
 .admin-topbar__actions {
@@ -458,7 +490,10 @@ watch(
 
 .admin-content {
     flex: 1;
-    padding: 1.15rem 1.25rem 1.75rem;
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 2rem;
 }
 
 @media (min-width: 768px) {
@@ -503,22 +538,27 @@ watch(
     }
 
     .admin-content {
-        padding: 1rem 1rem 1.5rem;
+        padding: 1.25rem 1rem 1.5rem;
+    }
+
+    .admin-topbar {
+        padding-inline: 1rem;
     }
 }
 
 @media (max-width: 640px) {
     .admin-topbar {
-        padding: 0.65rem 0.85rem;
+        min-height: 4.75rem;
+        padding: 0.6rem 0.75rem;
         gap: 0.5rem;
     }
 
     .admin-topbar__title {
-        font-size: 1rem;
+        font-size: 1.1rem;
     }
 
     .admin-topbar__subtitle {
-        font-size: 0.75rem;
+        display: none;
     }
 
     .admin-topbar__menu :deep(.p-button) {
@@ -532,7 +572,7 @@ watch(
     }
 
     .admin-content {
-        padding: 0.85rem 0.85rem 1.25rem;
+        padding: 1rem 0.75rem 1.25rem;
     }
 
     .admin-nav__link {
