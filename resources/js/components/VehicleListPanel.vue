@@ -174,7 +174,13 @@ function openContainerTracking(vehicle) {
     border: 1px solid var(--vs-border);
     border-radius: var(--admin-radius);
     overflow: hidden;
-    box-shadow: var(--admin-shadow);
+    box-shadow: var(--admin-shadow), 0 8px 24px rgb(15 23 42 / 0.035);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vehicle-list-panel:hover {
+    border-color: color-mix(in srgb, var(--admin-accent, #0891b2) 25%, var(--vs-border));
+    box-shadow: var(--admin-shadow), 0 12px 30px rgb(15 23 42 / 0.055);
 }
 
 .list-header {
@@ -224,6 +230,7 @@ function openContainerTracking(vehicle) {
     justify-content: center;
     padding: 1rem;
     min-height: 3rem;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--admin-accent, #0891b2) 3%, transparent));
 }
 
 .list-paginator {

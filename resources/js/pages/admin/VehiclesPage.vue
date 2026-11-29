@@ -1,6 +1,6 @@
 <template>
     <div class="admin-page">
-        <AdminPageHeader :count="total">
+        <AdminPageHeader :count="total" class="vehicles-page-header">
             <template #actions>
                 <Button
                     :label="t('vehicles.importNujoom')"
@@ -212,6 +212,7 @@ const trackingAvailable = ref(false);
 const searchDebounceMs = 350;
 let searchDebounceTimer = null;
 let activeFetchToken = 0;
+let requestedPage = null;
 
 const manualFormVisible = ref(false);
 const editingVehicle = ref(null);
@@ -292,7 +293,11 @@ async function loadDealers() {
 
 async function fetchPage(nextPage, append = false) {
     const isFirstPage = nextPage === 1 && ! append;
+    if (append && (loadingMore.value || loading.value || requestedPage === nextPage)) {
+        return;
+    }
     const fetchToken = ++activeFetchToken;
+    requestedPage = append ? nextPage : null;
 
     if (isFirstPage) {
         loading.value = true;
@@ -316,15 +321,28 @@ async function fetchPage(nextPage, append = false) {
         hasMore.value = Boolean(data.meta?.has_more);
         trackingAvailable.value = Boolean(data.tracking_available);
         page.value = nextPage;
+    } catch (error) {
+        if (fetchToken === activeFetchToken) {
+            toast.add({
+                severity: 'error',
+                summary: t('common.error'),
+                detail: error.response?.data?.message || t('vehicles.loadFailed'),
+                life: 4000,
+            });
+        }
     } finally {
         if (fetchToken === activeFetchToken) {
             loading.value = false;
             loadingMore.value = false;
+            requestedPage = null;
         }
     }
 }
 
 async function resetAndLoad() {
+    activeFetchToken++;
+    requestedPage = null;
+    loadingMore.value = false;
     page.value = 1;
     hasMore.value = false;
     await Promise.all([loadDealerSummary(), fetchPage(1)]);
@@ -589,21 +607,44 @@ onUnmounted(() => {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.7rem;
+}
+
+.vehicles-page-header :deep(.admin-page-header__count-badge) {
+    padding: 0.35rem 0.8rem;
+    color: var(--admin-accent, #087d96);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.5);
+}
+
+.vehicles-page-header :deep(.admin-page-header__filters) {
+    padding: 0.8rem;
+    background: linear-gradient(145deg, var(--vs-surface-elevated), var(--admin-surface));
 }
 
 .vehicles-filters__row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.55rem;
     width: 100%;
 }
 
 .vehicles-filters__search {
     flex: 1 1 12rem;
     min-width: 10rem;
-    max-width: 18rem;
+    max-width: 23rem;
+}
+
+.vehicles-filters__search :deep(.p-inputtext),
+.vehicles-filters__select :deep(.p-select) {
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.vehicles-filters__search :deep(.p-inputtext:focus),
+.vehicles-filters__select:deep(.p-select.p-focus) {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--admin-accent, #0891b2) 14%, transparent);
 }
 
 .vehicles-filters__select {
@@ -614,8 +655,17 @@ onUnmounted(() => {
 
 .vehicles-filters__dealers {
     width: 100%;
-    padding-top: 0.45rem;
+    padding-top: 0.65rem;
     border-top: 1px solid var(--admin-border);
+}
+
+.vehicles-page-header :deep(+ .vehicle-list-panel) {
+    animation: vehicles-list-enter 0.32s ease both;
+}
+
+@keyframes vehicles-list-enter {
+    from { opacity: 0.7; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .vehicles-filters__dealers :deep(.dealer-badges) {
@@ -624,6 +674,10 @@ onUnmounted(() => {
 }
 
 @media (max-width: 640px) {
+    .vehicles-page-header :deep(.admin-page-header__filters) {
+        padding: 0.65rem;
+    }
+
     .vehicles-filters__row {
         gap: 0.35rem;
     }
