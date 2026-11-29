@@ -25,9 +25,20 @@
             <div class="import-counts">
                 <span class="count-badge count-badge--add">{{ t('nujoomImport.counts.new', { count: preview.counts.to_add }) }}</span>
                 <span class="count-badge count-badge--update">{{ t('nujoomImport.counts.update', { count: preview.counts.to_update }) }}</span>
+                <span class="count-badge count-badge--changed">{{ t('nujoomImport.counts.changed', { count: preview.counts.updates_with_changes ?? 0 }) }}</span>
+                <span v-if="preview.counts.updates_without_changes" class="count-badge count-badge--unchanged">
+                    {{ t('nujoomImport.counts.unchanged', { count: preview.counts.updates_without_changes }) }}
+                </span>
                 <span class="count-badge count-badge--container">{{ t('nujoomImport.counts.containers', { count: preview.counts.containers_new }) }}</span>
                 <span v-if="preview.counts.errors" class="count-badge count-badge--error">{{ t('nujoomImport.counts.errors', { count: preview.counts.errors }) }}</span>
             </div>
+
+            <p v-if="preview.counts.updates_without_changes" class="preview-note">
+                {{ t('nujoomImport.noVisibleChangesHint', { count: preview.counts.updates_without_changes }) }}
+            </p>
+            <p v-if="preview.counts.updates_other_source" class="preview-note preview-note--source">
+                {{ t('nujoomImport.otherSourceHint', { count: preview.counts.updates_other_source }) }}
+            </p>
 
             <div class="apply-mode">
                 <h4>{{ t('nujoomImport.applyModeTitle') }}</h4>
@@ -87,15 +98,41 @@
 
             <div v-if="preview.to_update?.length" class="preview-section">
                 <h4>{{ t('nujoomImport.updateVehicles', { count: preview.to_update.length }) }}</h4>
-                <DataTable :value="preview.to_update" size="small" striped-rows scrollable scroll-height="200px">
+                <DataTable :value="preview.to_update" size="small" striped-rows scrollable scroll-height="360px" class="updates-table">
                     <Column field="vin" :header="t('nujoomImport.colVin')" />
                     <Column :header="t('nujoomImport.colVehicle')">
                         <template #body="{ data }">
                             {{ [data.year, data.make, data.model].filter(Boolean).join(' ') }}
                         </template>
                     </Column>
-                    <Column field="existing_source" :header="t('nujoomImport.colCurrentSource')" />
-                    <Column field="destination" :header="t('nujoomImport.colDestination')" />
+                    <Column :header="t('nujoomImport.colCurrentSource')">
+                        <template #body="{ data }">
+                            <div class="update-source">{{ sourceLabel(data.existing_source) }}</div>
+                            <div class="update-change-count" :class="{ 'update-change-count--none': !data.changes?.length }">
+                                {{ data.changes?.length
+                                    ? t('nujoomImport.fieldsChanged', { count: data.changes.length })
+                                    : t('nujoomImport.noVisibleChanges') }}
+                            </div>
+                        </template>
+                    </Column>
+                    <Column :header="t('nujoomImport.colChanges')" class="changes-column">
+                        <template #body="{ data }">
+                            <details v-if="data.changes?.length" class="change-details">
+                                <summary>{{ t('nujoomImport.showChanges', { count: data.changes.length }) }}</summary>
+                                <div class="change-list">
+                                    <div v-for="change in data.changes" :key="change.field" class="change-item">
+                                        <span class="change-field">{{ t(`nujoomImport.fields.${change.field}`) }}</span>
+                                        <span class="change-values">
+                                            <span class="change-current">{{ displayValue(change.current) }}</span>
+                                            <i class="pi pi-arrow-left change-arrow" />
+                                            <span class="change-incoming">{{ displayValue(change.incoming) }}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </details>
+                            <span v-else class="no-changes">{{ t('nujoomImport.noVisibleChanges') }}</span>
+                        </template>
+                    </Column>
                 </DataTable>
             </div>
         </div>
@@ -232,6 +269,15 @@ function reset() {
 
 function close() {
     visibleModel.value = false;
+}
+
+function sourceLabel(source) {
+    const key = source === 'nujoom_al_jazeera' ? 'nujoom' : source;
+    return key ? t(`vehicles.source.${key}`) : '—';
+}
+
+function displayValue(value) {
+    return value === null || value === undefined || value === '' ? '—' : String(value);
 }
 
 async function runPreview() {
@@ -391,6 +437,128 @@ async function runApply() {
 .count-badge--error {
     background: #fee2e2;
     color: #b91c1c;
+}
+
+.count-badge--changed {
+    color: #075985;
+    background: #e0f2fe;
+}
+
+.count-badge--unchanged {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.preview-note {
+    margin: -0.45rem 0 1rem;
+    padding: 0.65rem 0.8rem;
+    border-inline-start: 3px solid #38bdf8;
+    border-radius: 8px;
+    color: var(--vs-text-secondary);
+    background: color-mix(in srgb, #38bdf8 8%, var(--vs-surface-elevated));
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.preview-note--source {
+    border-inline-start-color: #f59e0b;
+    background: color-mix(in srgb, #f59e0b 9%, var(--vs-surface-elevated));
+}
+
+.updates-table :deep(.p-datatable-table) {
+    min-width: 760px;
+}
+
+.update-source {
+    font-weight: 650;
+    color: var(--vs-text);
+}
+
+.update-change-count {
+    margin-top: 0.2rem;
+    color: #0369a1;
+    font-size: 0.75rem;
+}
+
+.update-change-count--none,
+.no-changes {
+    color: var(--vs-text-muted);
+    font-size: 0.75rem;
+}
+
+.change-details {
+    min-width: 220px;
+}
+
+.change-details summary {
+    width: fit-content;
+    color: var(--admin-accent, #087d96);
+    font-size: 0.8rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.change-list {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 290px;
+    max-height: 220px;
+    overflow: auto;
+    margin-top: 0.55rem;
+    padding: 0.6rem;
+    border: 1px solid var(--vs-border);
+    border-radius: 10px;
+    background: var(--vs-surface-elevated);
+}
+
+.change-item {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--vs-border);
+    font-size: 0.76rem;
+}
+
+.change-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.change-field {
+    color: var(--vs-text-muted);
+}
+
+.change-values {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.change-current,
+.change-incoming {
+    overflow-wrap: anywhere;
+}
+
+.change-current {
+    color: #b45309;
+}
+
+.change-incoming {
+    color: #047857;
+    font-weight: 600;
+}
+
+.change-arrow {
+    flex: 0 0 auto;
+    color: var(--vs-text-muted);
+    font-size: 0.7rem;
+}
+
+:global([dir='ltr']) .change-arrow {
+    transform: rotate(180deg);
 }
 
 .preview-section {

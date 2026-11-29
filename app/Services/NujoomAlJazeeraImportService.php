@@ -62,7 +62,7 @@ class NujoomAlJazeeraImportService
     /**
      * @return array{
      *     preview_token: string,
-     *     counts: array{to_add: int, to_update: int, containers_new: int, errors: int},
+     *     counts: array{to_add: int, to_update: int, updates_with_changes: int, updates_without_changes: int, updates_other_source: int, containers_new: int, errors: int},
      *     to_add: list<array<string, mixed>>,
      *     to_update: list<array<string, mixed>>,
      *     containers_new: list<array<string, mixed>>,
@@ -82,6 +82,12 @@ class NujoomAlJazeeraImportService
             'counts' => [
                 'to_add' => count($preview['to_add']),
                 'to_update' => count($preview['to_update']),
+                'updates_with_changes' => count(array_filter($preview['to_update'], fn (array $item) => ! empty($item['changes']))),
+                'updates_without_changes' => count(array_filter($preview['to_update'], fn (array $item) => empty($item['changes']))),
+                'updates_other_source' => count(array_filter(
+                    $preview['to_update'],
+                    fn (array $item) => ($item['existing_source'] ?? null) !== VehicleSource::NujoomAlJazeera->value,
+                )),
                 'containers_new' => count($preview['containers_new']),
                 'errors' => count($preview['errors']),
             ],
@@ -300,6 +306,7 @@ class NujoomAlJazeeraImportService
                     ...$summary,
                     'vehicle_id' => $vehicle->id,
                     'existing_source' => $vehicle->source?->value,
+                    'changes' => $this->diffVehicle($vehicle, $mapped),
                     'payload' => $mapped,
                 ];
             } else {
@@ -682,6 +689,80 @@ class NujoomAlJazeeraImportService
             'lot' => $mapped['lot'] ?? null,
             'auction' => $mapped['auction'] ?? null,
         ];
+    }
+
+    /**
+     * Return only meaningful incoming differences, using the same fallback and
+     * merge rules as updateVehicle so the preview reflects what apply will do.
+     *
+     * @param  array<string, mixed>  $mapped
+     * @return list<array{field: string, current: mixed, incoming: mixed}>
+     */
+    protected function diffVehicle(Vehicle $vehicle, array $mapped): array
+    {
+        $raw = is_array($vehicle->raw_data) ? $vehicle->raw_data : [];
+        $incomingRaw = is_array($mapped['raw_data'] ?? null) ? $mapped['raw_data'] : [];
+        $changes = [];
+        $columns = ['make', 'model', 'year', 'price', 'eta'];
+        $rawFields = [
+            'lot', 'auction', 'buyer', 'region', 'destination', 'purchase_date', 'value',
+            'auction_invoice', 'payment_date', 'date_pick', 'pick_up_note', 'arrived_terminal_date',
+            'title_status', 'title_note', 'title_date', 'keys', 'loading_point', 'loading_date',
+            'dock_receipt', 'booking_number', 'container_number', 'etd', 'shipping_date',
+            'store_arrival', 'paid', 'sold', 'status',
+        ];
+
+        foreach ($columns as $field) {
+            $incoming = $mapped[$field] ?? null;
+            if ($field === 'make' || $field === 'model' || $field === 'year') {
+                $incoming = $incoming ?: $vehicle->{$field};
+            } else {
+                $incoming = $incoming ?? $vehicle->{$field};
+            }
+
+            $this->appendChange($changes, $field, $vehicle->{$field}, $incoming);
+        }
+
+        foreach ($rawFields as $field) {
+            if (! array_key_exists($field, $incomingRaw)) {
+                continue;
+            }
+
+            $this->appendChange($changes, $field, $raw[$field] ?? null, $incomingRaw[$field]);
+        }
+
+        return $changes;
+    }
+
+    /** @param list<array{field: string, current: mixed, incoming: mixed}> $changes */
+    protected function appendChange(array &$changes, string $field, mixed $current, mixed $incoming): void
+    {
+        if ($this->sameImportedValue($current, $incoming)) {
+            return;
+        }
+
+        $changes[] = [
+            'field' => $field,
+            'current' => $current,
+            'incoming' => $incoming,
+        ];
+    }
+
+    protected function sameImportedValue(mixed $current, mixed $incoming): bool
+    {
+        if ($current === null || $current === '') {
+            return $incoming === null || $incoming === '';
+        }
+
+        if ($incoming === null || $incoming === '') {
+            return false;
+        }
+
+        if (is_numeric($current) && is_numeric($incoming)) {
+            return (float) $current === (float) $incoming;
+        }
+
+        return trim((string) $current) === trim((string) $incoming);
     }
 
     /**
