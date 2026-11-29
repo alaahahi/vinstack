@@ -451,6 +451,7 @@ export default {
         colVehicleCount: 'ژمارەی ئۆتۆمبێل',
         newVehicles: 'ئۆتۆمبێلی نوێ ({count})',
         colVin: 'شاسی',
+        colExcelRow: 'ڕیزی Excel',
         colVehicle: 'ئۆتۆمبێل',
         updateVehicles: 'ئۆتۆمبێل بۆ نوێکردنەوە ({count})',
         colCurrentSource: 'سەرچاوەی ئێستا',

@@ -451,6 +451,7 @@ export default {
         colVehicleCount: 'عدد السيارات',
         newVehicles: 'سيارات جديدة ({count})',
         colVin: 'الشاصي',
+        colExcelRow: 'صف Excel',
         colVehicle: 'المركبة',
         updateVehicles: 'سيارات للتحديث ({count})',
         colCurrentSource: 'المصدر الحالي',

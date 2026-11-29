@@ -85,6 +85,7 @@
             <div v-if="preview.to_add?.length" class="preview-section">
                 <h4>{{ t('nujoomImport.newVehicles', { count: preview.to_add.length }) }}</h4>
                 <DataTable :value="preview.to_add" size="small" striped-rows scrollable scroll-height="200px">
+                    <Column field="excel_row" :header="t('nujoomImport.colExcelRow')" />
                     <Column field="vin" :header="t('nujoomImport.colVin')" />
                     <Column :header="t('nujoomImport.colVehicle')">
                         <template #body="{ data }">
@@ -99,6 +100,7 @@
             <div v-if="preview.to_update?.length" class="preview-section">
                 <h4>{{ t('nujoomImport.updateVehicles', { count: preview.to_update.length }) }}</h4>
                 <DataTable :value="preview.to_update" size="small" striped-rows scrollable scroll-height="360px" class="updates-table">
+                    <Column field="excel_row" :header="t('nujoomImport.colExcelRow')" />
                     <Column field="vin" :header="t('nujoomImport.colVin')" />
                     <Column :header="t('nujoomImport.colVehicle')">
                         <template #body="{ data }">

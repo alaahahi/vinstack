@@ -678,6 +678,7 @@ class NujoomAlJazeeraImportService
     protected function summarizeMappedRow(array $mapped): array
     {
         return [
+            'excel_row' => (int) ($mapped['raw_data']['nujoom_excel_row']['_excel_row'] ?? 0),
             'vin' => $mapped['vin'],
             'make' => $mapped['make'],
             'model' => $mapped['model'],

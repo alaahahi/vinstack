@@ -460,6 +460,7 @@ export default {
         colVehicleCount: 'Vehicle count',
         newVehicles: 'New vehicles ({count})',
         colVin: 'VIN',
+        colExcelRow: 'Excel row',
         colVehicle: 'Vehicle',
         updateVehicles: 'Vehicles to update ({count})',
         colCurrentSource: 'Current source',
